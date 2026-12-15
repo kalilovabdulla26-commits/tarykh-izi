@@ -311,7 +311,7 @@ function intro(){const el=$('#intro');if(!el)return;const x=X(),u=U();
  let done=false;const finish=()=>{if(done)return;done=true;try{sessionStorage.setItem('tarykh-intro','1')}catch(e){}el.classList.add('out');root.classList.remove('intro-on');setTimeout(()=>el.remove(),RM?200:1100)};
  $('[data-isnd]',el).addEventListener('click',()=>{toggleSnd();finish()});$('[data-iskip]',el).addEventListener('click',finish);
  addEventListener('keydown',e=>{if(e.key==='Escape'||e.key==='Enter')finish()},{once:true});
- setTimeout(finish,RM?1400:4200);setTimeout(()=>{const b=$('[data-iskip]',el);if(b)b.focus({preventScroll:true})},50)}
+ setTimeout(finish,RM?1400:5600);setTimeout(()=>{const b=$('[data-iskip]',el);if(b)b.focus({preventScroll:true})},50)}
 
 /* ---------- render ---------- */
 function render(){const x=X();root.lang=U().lang;

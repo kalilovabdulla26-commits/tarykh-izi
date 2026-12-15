@@ -475,9 +475,16 @@ html.intro-on{overflow:hidden}
 .iridge .r2{fill:#151C19;opacity:0;animation:ifade 1.2s .9s ease forwards}
 .iridge .r1f{fill:#1B2420;opacity:0;animation:ifade 1.2s 1.2s ease forwards}
 .iridge .r1{fill:none;stroke:var(--gold);stroke-width:1.4;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;animation:idraw 1.8s .2s cubic-bezier(.6,0,.2,1) forwards}
+.isl{position:absolute;inset:0;background:var(--dark)}
+.isl i{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;animation:islide 1.7s ease-in-out forwards;transform:scale(1.12)}
+.isl i:nth-child(1){animation-delay:0s}.isl i:nth-child(2){animation-delay:1.4s}.isl i:nth-child(3){animation-delay:2.8s}
+.isl i:nth-child(4){animation:ilast 2.2s 4.0s ease-out forwards}
+.isl::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(16,21,19,.45),rgba(16,21,19,.85))}
+@keyframes islide{0%{opacity:0;transform:scale(1.12)}18%{opacity:1}78%{opacity:1}100%{opacity:0;transform:scale(1.02)}}
+@keyframes ilast{0%{opacity:0;transform:scale(1.12)}100%{opacity:1;transform:scale(1.08)}}
 .iin{position:relative;text-align:center;padding:0 var(--pad);margin-top:-8vh}
 .ilogo{font:500 15px/1 var(--sans);letter-spacing:.18em;color:var(--gold);opacity:0;animation:ifade .8s .3s ease forwards}
-.iword{font:600 clamp(48px,12vw,176px)/1 var(--sans);letter-spacing:-.04em;margin:28px 0 26px;white-space:nowrap}
+.iword{font:600 clamp(48px,11vw,168px)/1 var(--sans);letter-spacing:-.04em;margin:28px 0 26px;white-space:nowrap;text-shadow:0 2px 30px rgba(0,0,0,.35)}
 .iword span{display:inline-block;opacity:0;transform:translateY(.35em);animation:irise .9s calc(.7s + var(--i)*.06s) cubic-bezier(.2,.7,.2,1) forwards}
 .itag{font:400 clamp(17px,1.8vw,22px)/1.5 var(--serif);color:rgba(247,245,240,.8);opacity:0;animation:ifade 1s 1.7s ease forwards;position:relative;padding-top:22px}
 .itag::before{content:"";position:absolute;left:50%;top:0;width:64px;height:1px;background:var(--gold);transform:translateX(-50%) scaleX(0);animation:iline .8s 1.6s ease forwards}
