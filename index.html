@@ -1072,6 +1072,7 @@ const aiNote=id=>{const i=im(id);return i&&i.ai?`<span class="ai">${esc(U().aiSh
 /* ---------- sound: three komuz strings follow the recording ---------- */
 const audio=new Audio();audio.preload='none';audio.loop=true;audio.volume=.85;
 let wantSound=false,triedBlob=false,autoPaused=false;
+const objW=n=>{if(L==='ru'){const a=n%10,b=n%100;return a===1&&b!==11?'объект':a>=2&&a<=4&&(b<12||b>14)?'объекта':'объектов'}if(L==='en')return n===1?'site':'sites';return U().objects};
 const sndBtn=$('#snd');
 const syncSnd=()=>{const on=!audio.paused;sndBtn.setAttribute('aria-pressed',on);const l=on?U().sndOff:U().sndOn;sndBtn.setAttribute('aria-label',l);sndBtn.title=l;root.classList.toggle('playing',on)};
 audio.addEventListener('play',()=>{syncSnd();startTick()});audio.addEventListener('pause',syncSnd);
@@ -1152,7 +1153,7 @@ function siteDr(id){const u=U(),p=S(id);
  <div class="dsec"><h4>${esc(u.visit)}</h4><p>${esc(p.v)}</p></div>
  <p class="dsrc"><a class="tbtn red" href="${wiki(short(p.n))}" target="_blank" rel="noopener"><span>${esc(u.wikiL)}</span>${ico('out')}</a></p></div>`}
 function routeDr(k){const u=U(),[n,d,x]=T().routes[k],ids=ITS[k];
- return `<div class="dph">${pic(RCOV[k],'',false)}</div><div class="dbody"><p class="snum">${esc(d)}, ${ids.length} ${esc(u.objects)}</p><h2>${esc(n)}</h2><p class="dlead">${esc(x)}</p>
+ return `<div class="dph">${pic(RCOV[k],'',false)}</div><div class="dbody"><p class="snum">${esc(d)}, ${ids.length} ${esc(objW(ids.length))}</p><h2>${esc(n)}</h2><p class="dlead">${esc(x)}</p>
  <ol class="stops">${ids.map((id,i)=>{const p=S(id);return `<li><span class="sn">${i+1}</span><div><b>${esc(short(p.n))}</b><small>${esc(p.d)}. ${esc(p.loc)}</small><p>${esc(p.t)}</p><button class="tlink" data-go="${id}"><span>${esc(u.onMap)}</span></button></div></li>`}).join('')}</ol>
  <button class="tbtn" data-showroute="${k}"><span>${esc(u.showMap)}</span>${ico('arrow')}</button></div>`}
 
@@ -1371,7 +1372,7 @@ function renderAll(){const u=U(),tx=T();root.lang=u.lang;document.title='Тар�
  $('#freg').innerHTML=`<option value="all">${esc(u.allReg)}</option>`+['chuy','issyk','naryn','talas','jalal','osh','batken','bishkek'].map(k=>`<option value="${k}">${esc(regName(k))}</option>`).join('');
  $('#fera').innerHTML=[['all',u.eraAll],['anc',u.eraAnc],['mid',u.eraMid],['new',u.eraNew]].map(([v,l])=>`<button data-e="${v}" aria-pressed="false">${esc(l)}</button>`).join('');
  $('#index').innerHTML=ORDER.map(id=>`<button data-id="${id}"><b>${NUM[id]}</b><span>${esc(short(S(id).n))}</span></button>`).join('');
- $('#rtrack').innerHTML=Object.keys(ITS).map(k=>{const [n,d,x]=tx.routes[k];return `<button class="rpan" data-route="${k}"><span class="rpi">${pic(RCOV[k],'')}</span><span class="rpt"><span class="rpm">${esc(d)}, ${ITS[k].length} ${esc(u.objects)}</span><span class="rpn">${esc(n)}</span><span class="rps">${ITS[k].map(id=>esc(short(S(id).n))).join(' / ')}</span><span class="rpgo">${esc(u.routeOpen)}${ico('arrow')}</span></span></button>`}).join('');
+ $('#rtrack').innerHTML=Object.keys(ITS).map(k=>{const [n,d,x]=tx.routes[k];return `<button class="rpan" data-route="${k}"><span class="rpi">${pic(RCOV[k],'')}</span><span class="rpt"><span class="rpm">${esc(d)}, ${ITS[k].length} ${esc(objW(ITS[k].length))}</span><span class="rpn">${esc(n)}</span><span class="rps">${ITS[k].map(id=>esc(short(S(id).n))).join(' / ')}</span><span class="rpgo">${esc(u.routeOpen)}${ico('arrow')}</span></span></button>`}).join('');
  const mq=ORDER.map(id=>`<span>${esc(short(S(id).n))}</span><svg class="orn" viewBox="0 0 100 100"><path d="${ORNT}"/></svg>`).join('');$('#mtrack').innerHTML=mq+mq;
  $('#eras').innerHTML='<i class="eline" id="eline"></i>'+tx.eras.map(([d,tt,x],i)=>{const ph=EPH[i];
   const rel=(REL[i]||[]).length?`<p class="rel">${REL[i].map(id=>`<button class="tlink" data-go="${id}"><span>${esc(short(S(id).n))}</span></button>`).join('')}</p>`:'';
