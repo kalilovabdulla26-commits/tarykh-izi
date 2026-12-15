@@ -467,35 +467,30 @@ details[open] summary::after{transform:rotate(-135deg)}
 @media (max-width:640px){#pgrid{gap:20px}#pgrid .card{flex-direction:row;gap:14px;align-items:flex-start}#pgrid .card .ph{width:38%;aspect-ratio:1;flex:none}#pgrid .card .cb{padding-top:0}#pgrid .card h3{font-size:19px;margin:4px 0}#pgrid .card .cb>p:last-child{-webkit-line-clamp:2;font-size:14px}}
 #pgrid .ai{font-size:10px;padding:3px 5px;left:4px;bottom:4px}
 
-/* ---------- intro (заставка) ---------- */
+/* ---------- intro (заставка): панорама тамгалардын ичинде ---------- */
 html.intro-on{overflow:hidden}
-.intro{position:fixed;inset:0;z-index:200;background:var(--dark);color:#F7F5F0;display:grid;place-items:center;overflow:hidden;transition:transform 1s cubic-bezier(.7,0,.2,1)}
-.intro.out{transform:translateY(-100%)}
-.iridge{position:absolute;left:0;right:0;bottom:0;width:100%;height:42vh}
-.iridge .r2{fill:#151C19;opacity:0;animation:ifade 1.2s .9s ease forwards}
-.iridge .r1f{fill:#1B2420;opacity:0;animation:ifade 1.2s 1.2s ease forwards}
-.iridge .r1{fill:none;stroke:var(--gold);stroke-width:1.4;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;animation:idraw 1.8s .2s cubic-bezier(.6,0,.2,1) forwards}
-.isl{position:absolute;inset:0;background:var(--dark)}
-.isl i{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;animation:islide 1.7s ease-in-out forwards;transform:scale(1.12)}
-.isl i:nth-child(1){animation-delay:0s}.isl i:nth-child(2){animation-delay:1.4s}.isl i:nth-child(3){animation-delay:2.8s}
-.isl i:nth-child(4){animation:ilast 2.2s 4.0s ease-out forwards}
-.isl::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(16,21,19,.45),rgba(16,21,19,.85))}
-@keyframes islide{0%{opacity:0;transform:scale(1.12)}18%{opacity:1}78%{opacity:1}100%{opacity:0;transform:scale(1.02)}}
-@keyframes ilast{0%{opacity:0;transform:scale(1.12)}100%{opacity:1;transform:scale(1.08)}}
-.iin{position:relative;text-align:center;padding:0 var(--pad);margin-top:-8vh}
-.ilogo{font:500 15px/1 var(--sans);letter-spacing:.18em;color:var(--gold);opacity:0;animation:ifade .8s .3s ease forwards}
-.iword{font:600 clamp(48px,11vw,168px)/1 var(--sans);letter-spacing:-.04em;margin:28px 0 26px;white-space:nowrap;text-shadow:0 2px 30px rgba(0,0,0,.35)}
-.iword span{display:inline-block;opacity:0;transform:translateY(.35em);animation:irise .9s calc(.7s + var(--i)*.06s) cubic-bezier(.2,.7,.2,1) forwards}
-.itag{font:400 clamp(17px,1.8vw,22px)/1.5 var(--serif);color:rgba(247,245,240,.8);opacity:0;animation:ifade 1s 1.7s ease forwards;position:relative;padding-top:22px}
-.itag::before{content:"";position:absolute;left:50%;top:0;width:64px;height:1px;background:var(--gold);transform:translateX(-50%) scaleX(0);animation:iline .8s 1.6s ease forwards}
-.ibtns{position:absolute;left:0;right:0;bottom:clamp(24px,6vh,56px);display:flex;justify-content:center;gap:12px;flex-wrap:wrap;padding:0 var(--pad);opacity:0;animation:ifade .8s 1.9s ease forwards}
+.intro{position:fixed;inset:0;z-index:200;background:#0B0F0D;color:#F7F5F0;display:grid;place-items:center;overflow:hidden;transition:opacity .9s ease}
+.intro.out{opacity:0;pointer-events:none}
+.ibg{position:absolute;inset:-4%;background:url(/img/hero.jpg) center 60%/cover;opacity:0;transform:scale(1.25);transition:opacity 1.1s ease,transform 1.4s cubic-bezier(.3,0,.2,1)}
+.intro.zoom .ibg{opacity:1;transform:scale(1.08)}
+.iin{position:relative;text-align:center;width:100%;transition:transform 1.4s cubic-bezier(.6,0,.3,1),opacity 1s ease}
+.intro.zoom .iin{transform:scale(7);opacity:0}
+.ilogo{font:500 14px/1 var(--sans);letter-spacing:.24em;color:var(--gold);opacity:0;animation:ifade .9s .2s ease forwards;margin-bottom:clamp(16px,3vh,32px)}
+.iword{font:800 clamp(48px,12.6vw,250px)/.9 var(--sans);letter-spacing:-.035em;white-space:nowrap}
+.iword span{display:inline-block;background:url(/img/hero.jpg) no-repeat;background-size:var(--bw,1400px) auto;background-position:calc(var(--pan) - var(--x,0px)) var(--by,-50%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;opacity:0;
+ animation:ifade 1s calc(.25s + var(--i)*.055s) cubic-bezier(.2,.7,.2,1) forwards}
+.iword{animation:ipan 4.4s .1s cubic-bezier(.4,0,.2,1) forwards}
+.itag{font:400 clamp(17px,1.8vw,22px)/1.5 var(--serif);color:rgba(247,245,240,.82);opacity:0;animation:ifade 1s 1.2s ease forwards;margin-top:clamp(20px,3vh,36px)}
+.ibtns{position:absolute;left:0;right:0;bottom:clamp(24px,6vh,56px);display:flex;justify-content:center;gap:12px;flex-wrap:wrap;padding:0 var(--pad);opacity:0;animation:ifade .8s 1.4s ease forwards;transition:opacity .4s}
+.intro.zoom .ibtns{opacity:0!important}
 .ibtns button{min-height:44px;padding:0 20px;border-radius:var(--r);font-size:15px}
 .ib1{background:var(--bg);color:var(--ink)}.ib1:hover{background:#fff}
 .ib2{color:rgba(247,245,240,.75);border:1px solid rgba(247,245,240,.25)}.ib2:hover{color:#fff;border-color:rgba(247,245,240,.6)}
-@keyframes idraw{to{stroke-dashoffset:0}}
+@property --pan{syntax:'<length>';inherits:true;initial-value:0px}
+@keyframes ipan{from{--pan:0px}to{--pan:calc(var(--bw,1400px)*-.1)}}
 @keyframes ifade{to{opacity:1}}
 @keyframes irise{to{opacity:1;transform:none}}
-@keyframes iline{to{transform:translateX(-50%) scaleX(1)}}
 html.intro-on .hbg img{transform:scale(1.08)}
 .hbg img{transition:transform 2.4s cubic-bezier(.2,.7,.2,1)}
-@media (prefers-reduced-motion:reduce){.intro *{animation:none!important;opacity:1!important;transform:none!important;stroke-dashoffset:0!important}.intro.out{opacity:0;transform:none}}
+@media (max-width:640px){.iword{font-size:13.4vw}}
+@media (prefers-reduced-motion:reduce){.intro *{animation:none!important;opacity:1!important;transform:none!important}}

@@ -306,12 +306,15 @@ function armQuiz(){QZ=newRound();renderQuiz();
 
 /* ---------- intro (заставка) on the home page, once per session ---------- */
 function intro(){const el=$('#intro');if(!el)return;const x=X(),u=U();
- $('.iword',el).innerHTML=[...x.heroK].map((c,i)=>`<span style="--i:${i}">${esc(c)}</span>`).join('');$('.itag',el).textContent=x.heroT;
+ $('.iword',el).innerHTML=[...x.heroK.toUpperCase()].map((c,i)=>`<span style="--i:${i}">${esc(c)}</span>`).join('');
+ const fit=()=>{const w=$('.iword',el);if(!w)return;const ws=$$('span',w),r0=ws[0].getBoundingClientRect(),r1=ws[ws.length-1].getBoundingClientRect(),ww=r1.right-r0.left,bw=Math.round(ww*1.18),ih=bw*788/1400,h=r0.height;
+  w.style.setProperty('--bw',bw+'px');w.style.setProperty('--by',Math.round(h*.5-ih*.62)+'px');ws.forEach(s=>s.style.setProperty('--x',Math.round(s.getBoundingClientRect().left-r0.left)+'px'))};
+ fit();if(document.fonts)document.fonts.ready.then(fit);addEventListener('resize',fit);$('.itag',el).textContent=x.heroT;
  $('[data-isnd]',el).textContent=u.enter||x.sndOn;$('[data-iskip]',el).textContent=({ky:'Өткөрүү',ru:'Пропустить',en:'Skip'})[L];
  let done=false;const finish=()=>{if(done)return;done=true;try{sessionStorage.setItem('tarykh-intro','1')}catch(e){}el.classList.add('out');root.classList.remove('intro-on');setTimeout(()=>el.remove(),RM?200:1100)};
  $('[data-isnd]',el).addEventListener('click',()=>{toggleSnd();finish()});$('[data-iskip]',el).addEventListener('click',finish);
  addEventListener('keydown',e=>{if(e.key==='Escape'||e.key==='Enter')finish()},{once:true});
- setTimeout(finish,RM?1400:5600);setTimeout(()=>{const b=$('[data-iskip]',el);if(b)b.focus({preventScroll:true})},50)}
+ setTimeout(()=>el.classList.add('zoom'),RM?0:2900);setTimeout(finish,RM?1400:4300);setTimeout(()=>{const b=$('[data-iskip]',el);if(b)b.focus({preventScroll:true})},50)}
 
 /* ---------- render ---------- */
 function render(){const x=X();root.lang=U().lang;
