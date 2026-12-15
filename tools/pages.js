@@ -46,6 +46,7 @@ const CHROME = `<div id="sp" class="panel" hidden role="dialog" aria-modal="true
 <div id="dr" hidden role="dialog" aria-modal="true"><div class="dsh"><button class="tb dx" aria-label="Close"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div id="drc"></div></div></div>`;
 const SCRIPTS = extra => `<script src="/data.js?v=${V}" defer></script><script src="/js/data2.js?v=${V}" defer></script><script src="/js/site.js?v=${V}" defer></script>${extra || ''}`;
 
+const INTRO = `<div id="intro" class="intro" role="dialog" aria-modal="true" aria-label="Тарых изи"><svg class="iridge" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path class="r2" d="M0,260 L120,240 L240,250 L330,205 L450,230 L560,180 L650,215 L760,170 L860,210 L980,175 L1100,215 L1200,190 L1320,230 L1440,215 L1440,300 L0,300Z"/><path class="r1f" d="M0,230 L90,200 L170,215 L260,150 L330,175 L420,110 L470,135 L560,70 L610,95 L690,40 L760,85 L820,60 L900,120 L960,95 L1050,140 L1120,105 L1200,160 L1280,130 L1360,185 L1440,170 L1440,300 L0,300Z"/><path class="r1" pathLength="1" d="M0,230 L90,200 L170,215 L260,150 L330,175 L420,110 L470,135 L560,70 L610,95 L690,40 L760,85 L820,60 L900,120 L960,95 L1050,140 L1120,105 L1200,160 L1280,130 L1360,185 L1440,170"/></svg><div class="iin"><p class="ilogo">Тарых изи</p><p class="iword" aria-hidden="true">${[...'Кыргызстан'].map((c, i) => `<span style="--i:${i}">${c}</span>`).join('')}</p><p class="itag">Миңдеген жылдардын тарыхы. Бир элдин мурасы.</p></div><div class="ibtns"><button class="ib1" data-isnd>Комуз менен кирүү</button><button class="ib2" data-iskip>Өткөрүү</button></div></div><script>try{if(sessionStorage.getItem('tarykh-intro'))document.getElementById('intro').remove();else document.documentElement.classList.add('intro-on')}catch(e){}</script>`;
 function head({ l, title, desc, canon, alts, og, noindex }) {
   return `<!DOCTYPE html>
 <html lang="${l}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -78,7 +79,7 @@ function sectionPage(k) {
   const nos = k === 'places' || k === 'map' || k === 'home' ? `<noscript><div class="w sec"><h1>${esc(u.pages.places)}</h1><ul>${Object.keys(D.common).map(id => `<li><a href="/jer/${id}/">${esc(short(D.tx.ky.sites[id].n))}</a> — ${esc(D.tx.ky.sites[id].t)}</li>`).join('')}</ul></div></noscript>`
     : k === 'regions' || k === 'geography' ? `<noscript><div class="w sec"><ul>${Object.keys(OB.C).map(r => `<li><a href="/oblus/${r}/">${esc(OB.tx.ky[r].n)}</a></li>`).join('')}</ul></div></noscript>` : '';
   return `${head({ l: 'ky', title, desc: DESC[k], canon: p, alts })}
-<body data-page="${k}" id="top"><a class="skip" href="#main">Мазмунга өтүү</a>
+<body data-page="${k}" id="top">${k === 'home' ? INTRO : ''}<a class="skip" href="#main">Мазмунга өтүү</a>
 <header id="hdr"></header>
 <main id="main">${nos}</main>
 <footer id="ftr"></footer>

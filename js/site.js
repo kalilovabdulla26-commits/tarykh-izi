@@ -304,6 +304,15 @@ function armQuiz(){QZ=newRound();renderQuiz();
  $('#copen').addEventListener('click',()=>{if(opened)return;opened=true;fill();$('#cbox').classList.add('open');$('#cfact').classList.add('in');$('#copen').hidden=true;$('#cnext').hidden=false});
  $('#cnext').addEventListener('click',()=>{fi+=1+Math.floor(Math.random()*4);const c=$('#cfact');c.classList.remove('in');setTimeout(()=>{fill();c.classList.add('in')},RM?0:200)})}
 
+/* ---------- intro (заставка) on the home page, once per session ---------- */
+function intro(){const el=$('#intro');if(!el)return;const x=X(),u=U();
+ $('.iword',el).innerHTML=[...x.heroK].map((c,i)=>`<span style="--i:${i}">${esc(c)}</span>`).join('');$('.itag',el).textContent=x.heroT;
+ $('[data-isnd]',el).textContent=u.enter||x.sndOn;$('[data-iskip]',el).textContent=({ky:'Өткөрүү',ru:'Пропустить',en:'Skip'})[L];
+ let done=false;const finish=()=>{if(done)return;done=true;try{sessionStorage.setItem('tarykh-intro','1')}catch(e){}el.classList.add('out');root.classList.remove('intro-on');setTimeout(()=>el.remove(),RM?200:1100)};
+ $('[data-isnd]',el).addEventListener('click',()=>{toggleSnd();finish()});$('[data-iskip]',el).addEventListener('click',finish);
+ addEventListener('keydown',e=>{if(e.key==='Escape'||e.key==='Enter')finish()},{once:true});
+ setTimeout(finish,RM?1400:4200);setTimeout(()=>{const b=$('[data-iskip]',el);if(b)b.focus({preventScroll:true})},50)}
+
 /* ---------- render ---------- */
 function render(){const x=X();root.lang=U().lang;
  const sk=$('.skip');if(sk)sk.textContent=x.skip;header();footer();
@@ -338,5 +347,5 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){closePanels();close
 document.addEventListener('input',e=>{if(e.target.id==='srI')runSearch(e.target.value)});
 /* header shadow and gentle hero parallax */
 let tk=false;addEventListener('scroll',()=>{if(tk)return;tk=true;requestAnimationFrame(()=>{tk=false;const y=scrollY;root.classList.toggle('scrolled',y>8);const hb=$('.hbg');if(hb&&!RM&&y<innerHeight*1.2)hb.style.transform=`translate3d(0,${(y*.18).toFixed(1)}px,0)`})},{passive:true});
-render();
+render();intro();
 }
