@@ -26,6 +26,29 @@ function renderFavP(){const x=X(),list=fav.filter(id=>D2.ll[id]);
 function openFavP(){renderFavP();$('#favP').classList.add('open');$('#favP').setAttribute('aria-hidden','false');setTimeout(()=>$('#favP .pclose').focus(),40)}
 function closeFavP(){$('#favP').classList.remove('open');$('#favP').setAttribute('aria-hidden','true')}
 
+
+/* ---------- burger menu ---------- */
+const MTH={top:'hero',map:'tashrabat',regions:'sulaiman',history:'saimaluu',people:'manas',routes:'arstanbap',quiz:'cholpon',chest:'koshoy',unesco:'burana'};
+{const b=$('#burger');b.innerHTML='<span class="bic" aria-hidden="true"><i></i><i></i><i></i></span><span class="bw"></span>';}
+function buildMenu(){const x=X(),sub=x.menuSub,fill=t=>t.replace('{n}',TI.ORDER.length).replace('{e}',TI.T().eras.length).replace('{r}',Object.keys(TI.ITS).length);
+ $('#burger .bw').textContent=x.menuWord;
+ const item=([h,t],i)=>{const k=h.slice(1).replace('-sec',''),th=MTH[k],im=th&&IMG[th];
+  return `<a href="${h}" class="mi" style="--i:${i}" data-sec="${h.slice(1)}"><span class="mth${im?'':' wave'}">${im?TI.pic(th,'',true,'','64px'):''}</span><span class="mtx"><b>${esc(t)}</b><small>${esc(fill(sub[k]||''))}</small></span><svg class="mar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>`};
+ const main=x.menu.filter(ok),more=x.menuMore.filter(ok);
+ $('#mlinks').innerHTML=`<div class="mtop"><button class="msr" data-msearch>${'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>'}<span>${esc(x.searchPh)}</span></button></div>
+ <p class="mgh">${esc(x.menuMain)}</p><div class="mgrid">${main.map(item).join('')}</div>
+ ${more.length?`<p class="mgh">${esc(x.menuExtra)}</p><div class="mgrid more">${more.map((m,i)=>item(m,i+main.length)).join('')}</div>`:''}
+ <div class="mfoot"><div class="mf"><span>${esc(x.menuLang)}</span><div class="lng" role="group">${['ky','ru','en'].map((l,i)=>`<button data-l="${l}" aria-pressed="${l===L()}">${['Кыргызча','Русский','English'][i]}</button>`).join('')}</div></div>
+ <div class="mf"><button class="msnd" data-msnd><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>${esc(x.menuSound)}</button><button class="msnd" data-mfav>${'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-9.2-9A5 5 0 0 1 12 5.6 5 5 0 0 1 21.2 11C19 15.6 12 20 12 20z"/></svg>'}${esc(x.fav)}</button></div></div>`;
+ markCur()}
+function markCur(){let cur='top';$$('#mlinks .mi').forEach(a=>{const el=document.getElementById(a.dataset.sec);if(el&&el.getBoundingClientRect().top<innerHeight*.4)cur=a.dataset.sec});$$('#mlinks .mi').forEach(a=>a.classList.toggle('cur',a.dataset.sec===cur))}
+$('#burger').addEventListener('click',()=>{markCur();const s=$('#snd');$('#mnav').classList.toggle('snd-on',s&&s.getAttribute('aria-pressed')==='true')});
+$('#mnav').addEventListener('click',e=>{
+ if(e.target.closest('[data-msearch]')){$('#mclose').click();openSearch()}
+ else if(e.target.closest('[data-mfav]')){$('#mclose').click();openFavP()}
+ else if(e.target.closest('[data-msnd]')){$('#snd').click();setTimeout(()=>$('#mnav').classList.toggle('snd-on',$('#snd').getAttribute('aria-pressed')==='true'),50)}
+ else if(e.target===$('#mnav'))$('#mclose').click()});
+
 /* ---------- search ---------- */
 let IDX=[];
 function buildIndex(){const l=L(),li=TI.LX(),x=X();IDX=[];
@@ -67,8 +90,7 @@ const ok=([h])=>!!document.getElementById(h.slice(1));
 function buildChrome(){const x=X();
  const tools=$('#htools');tools.querySelector('#srBtn').setAttribute('aria-label',x.search);tools.querySelector('#favBtn').setAttribute('aria-label',x.fav);
  $('#menu').innerHTML=x.menu.filter(ok).map(([h,t])=>`<a href="${h}">${esc(t)}</a>`).join('');
- $('#mlinks').querySelectorAll('a').forEach(a=>a.remove());
- $('#mlinks').insertAdjacentHTML('afterbegin',[...x.menu,...x.menuMore].filter(ok).map(([h,t])=>`<a href="${h}">${esc(t)}</a>`).join(''));
+ buildMenu();
  $('#flinks').innerHTML=[...x.menu,...x.menuMore].filter(ok).map(([h,t])=>`<a href="${h}">${esc(t)}</a>`).join('');
  $('#srP h2').textContent=x.search;$('#srI').placeholder=x.searchPh;$('#srI').setAttribute('aria-label',x.search);
  $('#favP h2').textContent=x.fav;$('#favT span').textContent=x.tripMake;$('#favN2').textContent=x.tripNote;$$('.pclose').forEach(b=>b.setAttribute('aria-label',x.close));
