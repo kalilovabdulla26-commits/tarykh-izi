@@ -198,7 +198,7 @@ P.routes=()=>{const x=X(),u=U(),tx=T();
   <div class="acts"><a class="btn" href="${gmaps(pp)}" target="_blank" rel="noopener">${esc(x.openNav)}${ico('out')}</a><a class="lnk" href="${href('/map/')}" data-route="${k}">${esc(u.showMap)}${ico('arrow')}</a></div></div></article>`}).join('')}</section>
  <section class="sec alt"><div class="w">${head(u.tipsH)}<ul class="tips">${u.tips.map(([h,p])=>`<li><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join('')}</ul></div></section>`};
 P.quiz=()=>{const u=U(),x=X();return `${pageHead(u.quizH,u.quizP)}<section class="w quiz"><div class="qtop"><div id="qprog" class="qprog"></div><span id="qs" class="mut"></span></div><div id="qbox" class="qbox" aria-live="polite"></div></section>
- <section class="sec alt"><div class="w chest">${head(x.chestH,x.chestP)}<div class="cwrap"><div class="cbox" id="cbox" aria-hidden="true"><div class="lid"></div><div class="body"></div><div class="lock"></div></div><div id="cfact" class="cfact"></div></div>
+ <section class="sec alt"><div class="w chest">${head(x.chestH,x.chestP)}<div class="cwrap"><div class="c3" id="c3" aria-hidden="true"></div><div id="cfact" class="cfact"></div></div>
  <div class="acts"><button class="btn" id="copen">${esc(x.chestOpen)}</button><button class="lnk" id="cnext" hidden>${esc(x.chestNext)}${ico('arrow')}</button></div></div></section>`};
 P.map=()=>{const u=U(),x=X();return `${pageHead(x.pages.map,u.mapP7)}<section class="w mapw">${mapBlock(true)}</section>`};
 
@@ -301,7 +301,9 @@ function armQuiz(){QZ=newRound();renderQuiz();
   if(e.target.closest('#qshare')){const sc=q.ans.filter(Boolean).length,u=U(),txt=u.shareTxt.replace('{s}',sc).replace('{n}',q.set.length),url=location.href.split('#')[0];if(navigator.share)navigator.share({title:document.title,text:txt,url}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(txt+' '+url).then(()=>{$('#qshare').textContent=u.copied}).catch(()=>{})}});
  let fi=Math.floor(Math.random()*ORDER.length),opened=false;const ids=()=>ORDER.filter(id=>S(id).f&&S(id).f.length);
  const fill=()=>{const a=ids(),id=a[fi%a.length],p=S(id),f=p.f[Math.floor(Math.random()*p.f.length)];$('#cfact').innerHTML=`<p class="meta">${esc(regName(p.r))} · ${esc(p.d)}</p><h3>${esc(short(p.n))}</h3><p>${esc(f)}</p><a class="lnk" href="${placeUrl(id)}">${esc(X().more)}${ico('arrow')}</a>`};
- $('#copen').addEventListener('click',()=>{if(opened)return;opened=true;fill();$('#cbox').classList.add('open');$('#cfact').classList.add('in');$('#copen').hidden=true;$('#cnext').hidden=false});
+ let C3=null;const c3=$('#c3');import('/js/chest3d.js').then(m=>{C3=m.mount(c3);if(opened)C3.open()}).catch(()=>c3.classList.add('nogl'));
+ c3.addEventListener('click',()=>{if(!opened&&!c3.classList.contains('drag'))$('#copen').click()});
+ $('#copen').addEventListener('click',()=>{if(opened)return;opened=true;fill();if(C3)C3.open();$('#cfact').classList.add('in');$('#copen').hidden=true;$('#cnext').hidden=false});
  $('#cnext').addEventListener('click',()=>{fi+=1+Math.floor(Math.random()*4);const c=$('#cfact');c.classList.remove('in');setTimeout(()=>{fill();c.classList.add('in')},RM?0:200)})}
 
 /* ---------- intro (заставка) on the home page, once per session ---------- */
