@@ -592,3 +592,4 @@ html.intro-on .hbg img{transform:scale(1.08)}
 .stm>p:not(.meta):not(.str):not(.fs){font:400 17px/1.7 var(--serif);color:var(--ink2)}
 .stm .meta a{color:inherit}.stm .fs a{color:var(--acc)}
 @media (max-width:1020px){.states{grid-template-columns:1fr 1fr}}@media (max-width:640px){.states{grid-template-columns:1fr}}
+.pfil{margin:-8px 0 40px}

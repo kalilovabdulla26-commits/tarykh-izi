@@ -89,7 +89,7 @@ function buildIndex(){const li=LX(),x=X();IDX=[];
  WA.E.forEach(e=>add('hpp',e.n[li],num(e.mw,e.mw%1?1:0)+' '+OU().mw,href('/geography/','e-'+e.id),e.t[li]));
  T().eras.forEach(([d,tt,xx],i)=>add('era',tt,d,href('/history/','era-'+i),xx));
  T().people.forEach(([n,y,t])=>add('person',n,y,href('/people/'),t));
- if(typeof D3!=='undefined'&&D3.statesmen)D3.statesmen.forEach(p=>add('person',p.n[li],p.y,href('/people/','p-'+p.id),p.r[li]+' '+p.t[li]));
+ if(typeof PERSONS!=='undefined')PERSONS.forEach(p=>add('person',p.n[li],p.y,href('/people/','p-'+p.id),p.t[li]));
  D2.culture.forEach(c=>add('culture',c.n[li],c.y,href('/culture/','c-'+c.id),c.t[li]))}
 const norm=s=>String(s).toLowerCase().replace(/ё/g,'е');
 function runSearch(q){const box=$('#srL'),x=X();q=norm(q.trim());
@@ -170,7 +170,8 @@ P.history=()=>{const u=U(),x=X(),tx=T();
 P.people=()=>{const u=U(),x=X(),Pp=T().people;
  const pItem=(i)=>{const [n,y,t]=Pp[i],ph=i===3?'kurmanjan_p':i===0?'jusup':null;return `<article class="person rv">${ph?`<figure class="ph">${pic(ph,n,'(max-width: 760px) 100vw, 30vw')}<figcaption>${esc(i===3?u.kmCap:md(u.recon))}</figcaption></figure>`:''}<p class="meta">${esc(y)}</p><h3>${esc(n)}</h3><p>${esc(t)}</p><a class="lnk" href="${wiki(n)}" target="_blank" rel="noopener">${esc(u.bio)}${ico('out')}</a></article>`};
  return `${pageHead(u.peopleH,u.peopleP)}<section class="w people">${pItem(3)}${pItem(0)}${[1,2,4,5].map(pItem).join('')}</section>
- <section class="sec alt" id="statesmen"><div class="w">${head(x.statesH)}<div class="states">${D3.statesmen.map(p=>`<article class="stm rv" id="p-${p.id}"><p class="meta">${esc(p.y)} · <a href="${regUrl(p.reg)}">${esc(OT(p.reg).n)}</a></p><h3>${esc(p.n[LX()])}</h3><p class="str">${esc(p.r[LX()])}</p><p>${esc(p.t[LX()])}</p><p class="fs mut">${esc(x.srcL)}: ${['ky','ru','en'].map((l2,i)=>`<a href="https://${l2}.wikipedia.org/w/index.php?search=${encodeURIComponent(p.n[i])}" target="_blank" rel="noopener">Wikipedia (${l2})</a>`).join(', ')}</p></article>`).join('')}</div></div></section>
+ <section class="sec alt" id="gallery"><div class="w">${head(PH[L][0],PH[L][1])}<div class="chips pfil" role="group">${Object.entries(PCAT[L]).map(([k,v])=>`<button data-pc="${k}" aria-pressed="${k==='all'}">${esc(v)} <span class="mut">${k==='all'?PERSONS.length:PERSONS.filter(p=>p.cat===k).length}</span></button>`).join('')}</div>
+ <div class="states">${PERSONS.map(p=>`<article class="stm" id="p-${p.id}" data-cat="${p.cat}"><p class="meta">${esc(p.y)} · ${esc(PCAT[L][p.cat])}${p.reg?` · <a href="${regUrl(p.reg)}">${esc(OT(p.reg).n)}</a>`:''}</p><h3>${esc(p.n[LX()])}</h3><p>${esc(p.t[LX()])}</p><p class="fs mut">${esc(x.srcL)}: ${['ky','ru','en'].map((l2,i)=>`<a href="https://${l2}.wikipedia.org/w/index.php?search=${encodeURIComponent(p.n[i])}" target="_blank" rel="noopener">Wikipedia (${l2})</a>`).join(', ')}</p></article>`).join('')}</div></div></section>
  <section class="sec w">${head(x.fromReg,x.peopleP2)}<div class="rppl">${OK.filter(k=>OT(k).p.length).map(k=>`<div class="rv"><h3><a href="${regUrl(k)}">${esc(OT(k).n)}</a></h3><ul>${OT(k).p.map(([n,y,t])=>`<li><b>${esc(n)}</b> <span class="mut">${esc(y)}</span><p>${esc(t)}</p></li>`).join('')}</ul></div>`).join('')}</div></section>`};
 P.geography=()=>{const x=X(),o=OU(),w=WU();
  return `${pageHead(x.pages.geography,x.geoP)}<section class="w"><div class="stats">${o.kr.map(([a,b])=>`<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</div><p class="fs mut">${esc(o.krNote)}</p></section>
@@ -427,7 +428,7 @@ function render(){const x=X();root.lang=U().lang;
  document.title=PAGE==='home'?`Тарых изи — ${x.heroK}`:`${x.pages[PAGE]} — Тарых изи`;
  $('#main').innerHTML=P[PAGE]();
  if($('#map'))armMap();
- if(PAGE==='geography')armWater();if(PAGE==='tours')armTours();if(PAGE==='voice')armVoice();if(PAGE==='guess')armGuess();if(PAGE==='passport')renderPass();if(PAGE==='numbers')armNumbers();if(PAGE==='thennow')armThen();if(PAGE==='regions')armRegions();if(PAGE==='places')armPlaces();if(PAGE==='quiz')armQuiz();
+ if(PAGE==='geography')armWater();if(PAGE==='people')$$('[data-pc]').forEach(b=>b.addEventListener('click',()=>{const c=b.dataset.pc;$$('[data-pc]').forEach(z=>z.setAttribute('aria-pressed',z===b));$$('.states .stm').forEach(a=>a.hidden=c!=='all'&&a.dataset.cat!==c)}));if(PAGE==='tours')armTours();if(PAGE==='voice')armVoice();if(PAGE==='guess')armGuess();if(PAGE==='passport')renderPass();if(PAGE==='numbers')armNumbers();if(PAGE==='thennow')armThen();if(PAGE==='regions')armRegions();if(PAGE==='places')armPlaces();if(PAGE==='quiz')armQuiz();
  if(PAGE==='map'){const h=location.hash.slice(1);if(C[h])selectSite(h);const r=new URLSearchParams(location.search).get('route');if(ITS[r]){$('#mit').value=r;$('#mit').dispatchEvent(new Event('change'))}}
  $$('[data-route]').forEach(a=>a.href=href('/map/')+(L==='ky'?'?':'&')+'route='+a.dataset.route);
  syncSnd();reveal();

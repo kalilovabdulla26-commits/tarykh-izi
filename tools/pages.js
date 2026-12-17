@@ -17,7 +17,7 @@ const V = Date.now().toString(36);
 const { D, OB, IMG, WA } = new Function(fs.readFileSync(path.join(dir, 'data.js'), 'utf8') + ';return {D,OB,IMG,WA};')();
 const { D2 } = new Function(fs.readFileSync(path.join(dir, 'js/data2.js'), 'utf8') + ';return {D2};')();
 const { D3 } = new Function(fs.readFileSync(path.join(dir, 'js/data3.js'), 'utf8') + ';return {D3};')();
-D3.statesmen.forEach(s => ['ky', 'ru', 'en'].forEach((l, i) => { const a = OB.tx[l][s.reg] && OB.tx[l][s.reg].p; if (a && !a.some(z => z[0] === s.n[i])) a.push([s.n[i], s.y, s.r[i]]); }));
+new Function('OB', fs.readFileSync(path.join(dir, 'js/persons.js'), 'utf8'))(OB);
 
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const short = n => n.replace(/ \(.*\)$/, '');
@@ -46,7 +46,7 @@ const FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link 
 const CHROME = `<div id="sp" class="panel" hidden role="dialog" aria-modal="true" aria-label="Search"><div class="pin"><div class="phd"><label class="vh" for="srI">Search</label><input id="srI" type="search" autocomplete="off"><button class="tb pclose" aria-label="Close"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><ol id="srL"></ol></div></div>
 <div id="mp" class="panel" hidden role="dialog" aria-modal="true" aria-label="Menu"><div class="pin"></div></div>
 <div id="dr" hidden role="dialog" aria-modal="true"><div class="dsh"><button class="tb dx" aria-label="Close"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div id="drc"></div></div></div>`;
-const SCRIPTS = extra => `<script src="/data.js?v=${V}" defer></script><script src="/js/data2.js?v=${V}" defer></script><script src="/js/data3.js?v=${V}" defer></script><script src="/js/site.js?v=${V}" defer></script>${extra || ''}`;
+const SCRIPTS = extra => `<script src="/data.js?v=${V}" defer></script><script src="/js/data2.js?v=${V}" defer></script><script src="/js/data3.js?v=${V}" defer></script><script src="/js/persons.js?v=${V}" defer></script><script src="/js/site.js?v=${V}" defer></script>${extra || ''}`;
 
 const INTRO = `<div id="intro" class="intro" role="dialog" aria-modal="true" aria-label="Тарых изи"><div class="ibg" aria-hidden="true"></div><div class="iin"><p class="ilogo">Тарых изи</p><p class="iword" aria-hidden="true">${[...'КЫРГЫЗСТАН'].map((c, i) => `<span style="--i:${i}">${c}</span>`).join('')}</p><p class="itag">Миңдеген жылдардын тарыхы. Бир элдин мурасы.</p></div><div class="ibtns"><button class="ib1" data-isnd>Комуз менен кирүү</button><button class="ib2" data-iskip>Өткөрүү</button></div></div><script>try{if(sessionStorage.getItem('tarykh-intro'))document.getElementById('intro').remove();else document.documentElement.classList.add('intro-on')}catch(e){}</script>`;
 function head({ l, title, desc, canon, alts, og, noindex }) {
