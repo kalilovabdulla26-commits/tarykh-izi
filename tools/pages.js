@@ -17,6 +17,7 @@ const V = Date.now().toString(36);
 const { D, OB, IMG, WA } = new Function(fs.readFileSync(path.join(dir, 'data.js'), 'utf8') + ';return {D,OB,IMG,WA};')();
 const { D2 } = new Function(fs.readFileSync(path.join(dir, 'js/data2.js'), 'utf8') + ';return {D2};')();
 const { D3 } = new Function(fs.readFileSync(path.join(dir, 'js/data3.js'), 'utf8') + ';return {D3};')();
+D3.statesmen.forEach(s => ['ky', 'ru', 'en'].forEach((l, i) => { const a = OB.tx[l][s.reg] && OB.tx[l][s.reg].p; if (a && !a.some(z => z[0] === s.n[i])) a.push([s.n[i], s.y, s.r[i]]); }));
 
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const short = n => n.replace(/ \(.*\)$/, '');

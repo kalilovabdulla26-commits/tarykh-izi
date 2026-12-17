@@ -585,3 +585,10 @@ html.intro-on .hbg img{transform:scale(1.08)}
 .cmpimg input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
 .tg1,.tg2{position:absolute;top:12px;font-size:13px;padding:4px 10px;background:rgba(16,21,19,.66);color:#fff;border-radius:3px}.tg1{left:12px}.tg2{right:12px}
 .empty{border:1px dashed var(--line);border-radius:10px;padding:40px;max-width:720px}.empty p{font-size:18px;color:var(--ink2)}
+.states{display:grid;grid-template-columns:repeat(3,1fr);gap:48px var(--gap)}
+.stm{border-top:1px solid var(--ink);padding-top:20px;scroll-margin-top:96px}
+.stm h3{font-size:clamp(24px,2.2vw,28px);line-height:1.2;margin:6px 0 6px}
+.stm .str{font-weight:500;color:var(--acc);margin-bottom:12px;font-size:16px}
+.stm>p:not(.meta):not(.str):not(.fs){font:400 17px/1.7 var(--serif);color:var(--ink2)}
+.stm .meta a{color:inherit}.stm .fs a{color:var(--acc)}
+@media (max-width:1020px){.states{grid-template-columns:1fr 1fr}}@media (max-width:640px){.states{grid-template-columns:1fr}}
