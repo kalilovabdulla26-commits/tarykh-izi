@@ -593,3 +593,37 @@ html.intro-on .hbg img{transform:scale(1.08)}
 .stm .meta a{color:inherit}.stm .fs a{color:var(--acc)}
 @media (max-width:1020px){.states{grid-template-columns:1fr 1fr}}@media (max-width:640px){.states{grid-template-columns:1fr}}
 .pfil{margin:-8px 0 40px}
+
+/* ---------- sanjyra ---------- */
+.sq{margin:0;padding:24px 28px;border-left:3px solid var(--gold);background:var(--bg2);font:400 clamp(18px,2vw,22px)/1.55 var(--serif);max-width:860px}
+.wings{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
+.wing{border:1px solid var(--line);border-radius:10px;padding:24px;background:#fff}
+.wing h3{font-size:26px;margin-bottom:8px}.wing>.mut{font-size:15px;margin-bottom:16px}
+.wing[data-w="ong"]{border-top:4px solid var(--acc)}.wing[data-w="sol"]{border-top:4px solid var(--gold)}.wing[data-w="ich"]{border-top:4px solid #8A6D3B}
+.tg{margin-top:16px}.tg .meta{margin-bottom:8px}
+.tribes{display:flex;flex-wrap:wrap;gap:8px}
+.tribes button{min-height:38px;padding:0 14px;border:1px solid var(--line);border-radius:19px;font-size:15px;background:var(--bg);transition:border-color .2s,background .2s}
+.tribes button:hover{border-color:var(--acc)}.tribes button.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tribes button[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--gold)}
+.tinfo2:not(:empty),.tres:not(:empty){margin-top:24px}
+.tcard{border:1px solid var(--line);border-radius:10px;padding:24px;background:#fff;max-width:720px}.tcard h3{font-size:28px;margin:4px 0 8px}.tcard a{color:var(--acc)}
+.tfind input{width:min(520px,100%);min-height:52px;padding:0 16px;border:1px solid var(--line);border-radius:var(--r);background:#fff;font-size:17px}
+.seven{list-style:none;padding:0;margin:0;display:grid;gap:8px;max-width:620px;position:relative}
+.seven li{position:relative;padding-left:28px}
+.seven li::before{content:"";position:absolute;left:8px;top:0;bottom:-8px;width:2px;background:var(--line)}
+.seven li::after{content:"";position:absolute;left:3px;top:20px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--acc)}
+.seven li.you::before{bottom:50%}.seven li.you::after{background:var(--acc)}
+.seven label{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:center}
+.seven span{font-size:14px;color:var(--mut)}
+.seven input{min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:var(--r);background:#fff;font-size:16px}
+@media (max-width:860px){.wings{grid-template-columns:1fr}.seven label{grid-template-columns:1fr;gap:4px}}
+@media print{#hdr,#ftr,.phead,.sq,.sec:not(.s7),.w:not(.s7),.acts,#intro,.panel,#dr{display:none!important}.s7{padding:0}.seven input{border:0;border-bottom:1px solid #999;border-radius:0}}
+
+/* ---------- modern history ---------- */
+.mtl{border-top:1px solid var(--line)}
+.me{display:grid;grid-template-columns:3fr 9fr;gap:var(--gap);padding:32px 0;border-bottom:1px solid var(--line)}
+.my{font:600 clamp(22px,2.4vw,30px)/1.2 var(--sans);color:var(--acc)}
+.me h2{font-size:clamp(22px,2.2vw,28px);margin-bottom:8px}.me p:not(.my){font:400 17px/1.7 var(--serif);color:var(--ink2);max-width:64ch}
+@media (max-width:760px){.me{grid-template-columns:1fr;gap:6px}}
+.kmap{margin:24px 0 0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff}.kmap img{width:100%;height:auto}.kmap figcaption{padding:10px 14px 12px;margin:0}
+.nextw .next+.next{border-top:1px solid var(--line)}

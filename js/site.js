@@ -50,7 +50,7 @@ const aiTag=key=>IMG[key]&&IMG[key].ai?`<span class="ai">${esc(X().aiNote)}</spa
 const fig=(key,alt,cls='',sz)=>IMG[key]?`<figure class="ph ${cls}">${pic(key,alt,sz)}${aiTag(key)}</figure>`:'';
 
 /* ---------- header, menu, footer ---------- */
-const GROUP={home:'home',history:'history',people:'history',quiz:'history',geography:'geo',regions:'geo',map:'geo',culture:'culture',places:'travel',routes:'travel',place:'travel',region:'geo',tours:'travel',thennow:'travel',passport:'travel',voice:'culture',guess:'history',numbers:'history'};
+const GROUP={home:'home',history:'history',people:'history',quiz:'history',geography:'geo',regions:'geo',map:'geo',culture:'culture',places:'travel',routes:'travel',place:'travel',region:'geo',tours:'travel',thennow:'travel',passport:'travel',voice:'culture',guess:'history',numbers:'history',sanjyra:'culture',modern:'history'};
 const grp=()=>PAGE==='people'&&document.referrer.includes('/culture/')?'culture':GROUP[PAGE];
 function header(){const x=X(),g=grp();
  $('#hdr').innerHTML=`<div class="hin"><a class="logo" href="${href('/')}">Тарых изи</a>
@@ -64,11 +64,11 @@ function header(){const x=X(),g=grp();
 function footer(){const x=X(),u=U();
  $('#ftr').innerHTML=`<div class="w fgrid"><div class="fab"><a class="logo" href="${href('/')}">Тарых изи</a><p>${esc(x.footAbout)}</p><p class="fs">${esc(x.photoNote)}</p><p class="fs">${esc(u.tune)}</p></div>
  <nav class="fcol" aria-label="${esc(x.footNav)}"><p>${esc(x.footNav)}</p>${x.nav.map(([p,t])=>`<a href="${href(p)}">${esc(t)}</a>`).join('')}</nav>
- <nav class="fcol" aria-label="${esc(x.footMore)}"><p>${esc(x.footMore)}</p>${['tours','voice','guess','passport','numbers','routes'].map(k=>`<a href="${href('/'+k+'/')}">${esc(x.pages[k])}</a>`).join('')}</nav>
+ <nav class="fcol" aria-label="${esc(x.footMore)}"><p>${esc(x.footMore)}</p>${['sanjyra','modern','tours','voice','guess','passport'].map(k=>`<a href="${href('/'+k+'/')}">${esc(x.pages[k])}</a>`).join('')}</nav>
  <div class="fcol"><p>${esc(x.lang)}</p><div class="lng">${['ky','ru','en'].map(l=>`<button data-l="${l}" aria-pressed="${l===L}">${{ky:'Кыргызча',ru:'Русский',en:'English'}[l]}</button>`).join('')}</div></div></div>
  <div class="w fbot"><span>© ${new Date().getFullYear()} Тарых изи</span><a href="#top">${esc(x.toTop)}</a></div>`}
 function menuPanel(){const x=X(),fav=store.get('fav',[]).filter(id=>C[id]);
- const pages=[['/','home'],['/history/','history'],['/numbers/','numbers'],['/people/','people'],['/geography/','geography'],['/regions/','regions'],['/map/','map'],['/culture/','culture'],['/voice/','voice'],['/places/','places'],['/tours/','tours'],['/thennow/','thennow'],['/routes/','routes'],['/quiz/','quiz'],['/guess/','guess'],['/passport/','passport']];
+ const pages=[['/','home'],['/history/','history'],['/modern/','modern'],['/numbers/','numbers'],['/people/','people'],['/geography/','geography'],['/regions/','regions'],['/map/','map'],['/culture/','culture'],['/sanjyra/','sanjyra'],['/voice/','voice'],['/places/','places'],['/tours/','tours'],['/thennow/','thennow'],['/routes/','routes'],['/quiz/','quiz'],['/guess/','guess'],['/passport/','passport']];
  $('#mp .pin').innerHTML=`<div class="phd"><p class="pt">${esc(x.allPages)}</p><button class="tb pclose" aria-label="${esc(x.close)}">${ico('x')}</button></div>
  <nav class="mlist">${pages.map(([p,k])=>`<a href="${href(p)}"${p===location.pathname?' aria-current="page"':''}>${esc(k==='home'?x.nav[0][1]:x.pages[k])}</a>`).join('')}</nav>
  <div class="mfav"><p class="pt">${esc(x.fav)}${fav.length?` <span>${fav.length}</span>`:''}</p>${fav.length?`<ul>${fav.map(id=>`<li><a href="${placeUrl(id)}">${pic(id,'','80px')}<span>${esc(short(S(id).n))}<small>${esc(regName(C[id].r))}</small></span></a><button class="tb" data-unfav="${id}" aria-label="${esc(x.close)}">${ico('x')}</button></li>`).join('')}</ul><a class="btn sm" target="_blank" rel="noopener" href="${gmaps(fav.map(id=>D2.ll[id]))}">${esc(x.tripMake)}${ico('out')}</a>`:`<p class="mut">${esc(x.favEmpty)}</p>`}</div>
@@ -165,8 +165,8 @@ P.home=()=>{const x=X(),u=U();
  <section class="w qband rv"><div><h2>${esc(x.quizBandH)}</h2><p>${esc(x.quizBandP)}</p></div><a class="btn light" href="${href('/quiz/')}">${esc(x.quizBandB)}${ico('arrow')}</a></section>`};
 P.history=()=>{const u=U(),x=X(),tx=T();
  return `${pageHead(u.historyH,u.historyP7)}<section class="w eras">${tx.eras.map(([d,tt,t],i)=>{const ph=EPH[i],rel=REL[i]||[];
-  return `<article class="era rv" id="era-${i}"><p class="ed">${esc(d)}</p><div class="et"><h2>${esc(tt)}</h2><p>${esc(t)}</p>${rel.length?`<p class="tags">${rel.map(id=>`<a href="${placeUrl(id)}">${esc(short(S(id).n))}</a>`).join('')}</p>`:''}</div>${ph?fig(ph,ph==='hero'?u.heroCap:short(S(ph).n),'','(max-width: 760px) 100vw, 25vw'):'<div></div>'}</article>`}).join('')}</section>
- <section class="w nextw rv"><a class="next" href="${href('/people/')}"><span class="mut">${esc(x.pages.people)}</span><b>${esc(u.peopleH)}</b>${ico('arrow')}</a></section>`};
+  return `${i===5?'':''}<article class="era rv" id="era-${i}"><p class="ed">${esc(d)}</p><div class="et"><h2>${esc(tt)}</h2><p>${esc(t)}</p>${rel.length?`<p class="tags">${rel.map(id=>`<a href="${placeUrl(id)}">${esc(short(S(id).n))}</a>`).join('')}</p>`:''}${i===5?`<figure class="kmap"><img src="/img/kaganat-${L}.svg" alt="${esc(X().kagAlt)}" loading="lazy" width="1000" height="640"><figcaption class="fs mut">${esc(X().kagCap)}</figcaption></figure>`:''}</div>${ph?fig(ph,ph==='hero'?u.heroCap:short(S(ph).n),'','(max-width: 760px) 100vw, 25vw'):'<div></div>'}</article>`}).join('')}</section>
+ <section class="w nextw rv"><a class="next" href="${href('/modern/')}"><span class="mut">${esc(x.pages.modern)}</span><b>${esc(MODERN.ui[L][0])}</b>${ico('arrow')}</a><a class="next" href="${href('/people/')}"><span class="mut">${esc(x.pages.people)}</span><b>${esc(u.peopleH)}</b>${ico('arrow')}</a></section>`};
 P.people=()=>{const u=U(),x=X(),Pp=T().people;
  const pItem=(i)=>{const [n,y,t]=Pp[i],ph=i===3?'kurmanjan_p':i===0?'jusup':null;return `<article class="person rv">${ph?`<figure class="ph">${pic(ph,n,'(max-width: 760px) 100vw, 30vw')}<figcaption>${esc(i===3?u.kmCap:md(u.recon))}</figcaption></figure>`:''}<p class="meta">${esc(y)}</p><h3>${esc(n)}</h3><p>${esc(t)}</p><a class="lnk" href="${wiki(n)}" target="_blank" rel="noopener">${esc(u.bio)}${ico('out')}</a></article>`};
  return `${pageHead(u.peopleH,u.peopleP)}<section class="w people">${pItem(3)}${pItem(0)}${[1,2,4,5].map(pItem).join('')}</section>
@@ -375,7 +375,7 @@ P.passport=()=>{const x=X();return `${pageHead(x.pages.passport,x.passP)}<sectio
 function renderPass(){const x=X(),s=stamps(),got=ORDER.filter(id=>s[id]),n=got.length,lv=n>=19?4:n>=12?3:n>=6?2:n>=1?1:0;
  const all=f=>ORDER.filter(f).every(id=>s[id]);
  const ach=[n>=1,n>=5,all(id=>C[id].u),all(id=>C[id].r==='chuy'),all(id=>C[id].r==='issyk'),all(id=>['osh','jalal','batken'].includes(C[id].r)),n>=19];
- $('#pass').innerHTML=`<div class="phero"><div><p class="meta">${esc(x.level[lv])}</p><p class="pcount">${n}<span> / ${ORDER.length} ${esc(x.stamps)}</span></p><div class="pbarr"><i style="width:${(n/ORDER.length*100).toFixed(1)}%"></i></div></div>
+ $('#pass').innerHTML=`<div class="phero"><div><p class="meta">${esc(x.level[lv])}</p><p class="pcount">${n}<span> / ${ORDER.length} ${esc(x.stamps)}</span></p><div class="pbarr"><i style="width:${(n/ORDER.length*100).toFixed(1)}%"></i></div>${store.get('tribe',null)?`<p class="fs">${esc(SANJ.ui[L].mine)}: <a href="${href('/sanjyra/')}"><b>${esc(store.get('tribe'))}</b></a></p>`:''}</div>
  <div class="pach"><h2>${esc(x.achH)}</h2><ul>${x.ach.map(([a,b],i)=>`<li class="${ach[i]?'on':''}"><b>${esc(a)}</b><span class="mut">${esc(b)}</span></li>`).join('')}</ul></div></div>
  <div class="sgrid">${ORDER.map(id=>`<a class="sitem${s[id]?' on':''}" href="${placeUrl(id)}" title="${esc(s[id]?x.got:x.notYet)}">${stampSvg(id,!!s[id],s[id])}<span>${esc(short(S(id).n))}</span></a>`).join('')}</div>
  ${n?`<p class="fs"><button class="lnk" id="pclear">${esc(x.clearPass)}</button></p>`:''}`;
@@ -409,6 +409,33 @@ function armNumbers(){const io='IntersectionObserver' in window?new Intersection
 P.thennow=()=>{const x=X(),pr=D3.pairs||[];return `${pageHead(x.pages.thennow,x.tnP)}<section class="w tn">${pr.length?pr.map((p,i)=>`<article class="tni rv"><h2>${esc(short(S(p.site).n))}</h2><div class="cmpimg" style="--p:50%"><img src="/${esc(p.now.src)}" alt="${esc(x.tnNew)}" loading="lazy"><div class="cold"><img src="/${esc(p.old.src)}" alt="${esc(x.tnOld)}" loading="lazy"></div><span class="tg1">${esc(x.tnOld)}${p.old.y?' · '+esc(p.old.y):''}</span><span class="tg2">${esc(x.tnNew)}${p.now.y?' · '+esc(p.now.y):''}</span><input type="range" min="0" max="100" value="50" aria-label="${esc(x.tnOld)} / ${esc(x.tnNew)}"></div><p class="fs mut">${esc(p.cap?p.cap[LX()]:'')}</p></article>`).join(''):`<div class="empty"><p>${esc(x.tnEmpty)}</p><div class="acts"><a class="btn" href="${href('/places/')}">${esc(x.pages.places)}${ico('arrow')}</a></div></div>`}</section>`};
 function armThen(){$$('.cmpimg input').forEach(r=>r.addEventListener('input',()=>r.parentNode.style.setProperty('--p',r.value+'%')))}
 
+/* ---------- sanjyra ---------- */
+const SJ=()=>SANJ.ui[L];
+const allTribes=()=>{const r=[];SANJ.wings.forEach(w=>w.groups.forEach(g=>g.t.forEach(([n,reg])=>r.push({n,reg,w,g}))));return r};
+const normT=v=>String(v).toLowerCase().replace(/ё/g,'е').replace(/[ңң]/g,'н').replace(/ө/g,'о').replace(/ү/g,'у').trim();
+P.sanjyra=()=>{const s=SJ(),li=LX(),x=X(),mine=store.get('tribe',null),seven=store.get('sanj7',{});
+ return `${pageHead(s.page,s.lead)}<section class="w"><blockquote class="sq">${esc(s.why)}</blockquote></section>
+ <section class="sec w">${head(s.tree,s.treeP)}<div class="wings">${SANJ.wings.map(w=>`<div class="wing" data-w="${w.id}"><h3>${esc(w.n[li])}</h3><p class="mut">${esc(w.d[li])}</p>${w.groups.map(g=>`<div class="tg"><p class="meta">${esc(g.n[li])}</p><div class="tribes">${g.t.map(([n])=>`<button data-tribe="${esc(n)}"${mine===n?' aria-pressed="true"':''}>${esc(n)}</button>`).join('')}</div></div>`).join('')}</div>`).join('')}</div>
+ <div id="tinfo2" class="tinfo2" aria-live="polite"></div></section>
+ <section class="sec alt"><div class="w">${head(s.find,s.findP)}<div class="tfind"><label class="vh" for="tq">${esc(s.find)}</label><input id="tq" list="tlist" placeholder="${esc(s.findPh)}" autocomplete="off"><datalist id="tlist">${allTribes().map(t=>`<option value="${esc(t.n)}">`).join('')}</datalist></div><div id="tres" class="tres"></div></div></section>
+ <section class="sec w s7">${head(s.seven,s.sevenP)}<ol class="seven">${s.gen.map((g,i)=>`<li><label><span>${esc(g)}</span><input data-s7="${i}" value="${esc(seven[i]||'')}" placeholder="${esc(s.name)}"></label></li>`).reverse().join('')}<li class="you"><label><span>${esc(s.you)}</span><input data-s7="you" value="${esc(seven.you||'')}" placeholder="${esc(s.name)}"></label></li></ol>
+ <div class="acts"><button class="btn" id="s7print">${esc(s.print)}</button><button class="lnk" id="s7clear">${esc(s.clear)}</button></div></section>
+ <section class="w"><p class="fs mut">${esc(s.note)}</p><p class="fs mut">${esc(s.src)}: Ч. Валиханов; «Абдыкерим Сыдыков — улуттук лидер» (Бишкек, 1992); <a href="https://ky.wikipedia.org/w/index.php?search=%D0%9A%D1%8B%D1%80%D0%B3%D1%8B%D0%B7+%D1%83%D1%80%D1%83%D1%83%D0%BB%D0%B0%D1%80%D1%8B" target="_blank" rel="noopener">Wikipedia</a></p></section>`};
+function tribeCard(name){const s=SJ(),li=LX(),t=allTribes().find(z=>normT(z.n)===normT(name)),mine=store.get('tribe',null);
+ if(!t)return `<p class="mut">${esc(s.none)}</p>`;
+ return `<div class="tcard"><p class="meta">${esc(t.w.n[li])} · ${esc(t.g.n[li])}</p><h3>${esc(t.n)}</h3><p>${L==='ky'?`${esc(t.n)} уруусу ${esc(t.w.n[li])} курамына кирет (${esc(t.g.n[li])} тобу).`:L==='ru'?`Племя ${esc(t.n)} входит в состав: ${esc(t.w.n[li])} (группа «${esc(t.g.n[li])}»).`:`The ${esc(t.n)} tribe belongs to the ${esc(t.w.n[li].toLowerCase())} (${esc(t.g.n[li])} group).`}${t.reg?` ${esc(s.lives)}: <a href="${regUrl(t.reg)}">${esc(OT(t.reg).n)}</a>.`:''}</p><div class="acts"><button class="btn sm" data-mytribe="${esc(t.n)}">${esc(mine===t.n?s.saved:s.mine+': '+s.save)}</button></div></div>`}
+function armSanjyra(){const m=$('#main'),s=SJ();
+ m.addEventListener('click',e=>{const b=e.target.closest('[data-tribe]');if(b){$$('[data-tribe]').forEach(z=>z.classList.toggle('sel',z===b));$('#tinfo2').innerHTML=tribeCard(b.dataset.tribe);return}
+  const my=e.target.closest('[data-mytribe]');if(my){store.set('tribe',my.dataset.mytribe);my.textContent=s.saved;$$('[data-tribe]').forEach(z=>z.setAttribute('aria-pressed',z.dataset.tribe===my.dataset.mytribe));toast(s.saved);return}
+  if(e.target.closest('#s7print')){window.print();return}
+  if(e.target.closest('#s7clear')){store.set('sanj7',{});$$('[data-s7]').forEach(i=>i.value='')}});
+ const q=$('#tq');const run=()=>{$('#tres').innerHTML=q.value.trim().length>1?tribeCard(q.value):''};q.addEventListener('input',run);q.addEventListener('change',run);
+ m.addEventListener('input',e=>{const i=e.target.closest('[data-s7]');if(!i)return;const v=store.get('sanj7',{});v[i.dataset.s7]=i.value.slice(0,60);store.set('sanj7',v)})}
+
+/* ---------- modern history ---------- */
+P.modern=()=>{const li=LX(),[h,p]=MODERN.ui[L];return `${pageHead(h,p)}<section class="w mtl">${MODERN.ev.map(([y,n,t])=>`<article class="me rv"><p class="my">${esc(y)}</p><div><h2>${esc(n[li])}</h2><p>${esc(t[li])}</p></div></article>`).join('')}</section>
+ <section class="w nextw"><a class="next" href="${href('/history/','era-11')}"><span class="mut">${esc(X().pages.history)}</span><b>${esc(T().eras[11][1])} — ${esc(T().eras[14][1])}</b>${ico('arrow')}</a></section>`};
+
 /* ---------- intro (заставка) on the home page, once per session ---------- */
 function intro(){const el=$('#intro');if(!el)return;const x=X(),u=U();
  $('.iword',el).innerHTML=[...x.heroK.toUpperCase()].map((c,i)=>`<span style="--i:${i}">${esc(c)}</span>`).join('');
@@ -428,7 +455,7 @@ function render(){const x=X();root.lang=U().lang;
  document.title=PAGE==='home'?`Тарых изи — ${x.heroK}`:`${x.pages[PAGE]} — Тарых изи`;
  $('#main').innerHTML=P[PAGE]();
  if($('#map'))armMap();
- if(PAGE==='geography')armWater();if(PAGE==='people')$$('[data-pc]').forEach(b=>b.addEventListener('click',()=>{const c=b.dataset.pc;$$('[data-pc]').forEach(z=>z.setAttribute('aria-pressed',z===b));$$('.states .stm').forEach(a=>a.hidden=c!=='all'&&a.dataset.cat!==c)}));if(PAGE==='tours')armTours();if(PAGE==='voice')armVoice();if(PAGE==='guess')armGuess();if(PAGE==='passport')renderPass();if(PAGE==='numbers')armNumbers();if(PAGE==='thennow')armThen();if(PAGE==='regions')armRegions();if(PAGE==='places')armPlaces();if(PAGE==='quiz')armQuiz();
+ if(PAGE==='geography')armWater();if(PAGE==='sanjyra')armSanjyra();if(PAGE==='people')$$('[data-pc]').forEach(b=>b.addEventListener('click',()=>{const c=b.dataset.pc;$$('[data-pc]').forEach(z=>z.setAttribute('aria-pressed',z===b));$$('.states .stm').forEach(a=>a.hidden=c!=='all'&&a.dataset.cat!==c)}));if(PAGE==='tours')armTours();if(PAGE==='voice')armVoice();if(PAGE==='guess')armGuess();if(PAGE==='passport')renderPass();if(PAGE==='numbers')armNumbers();if(PAGE==='thennow')armThen();if(PAGE==='regions')armRegions();if(PAGE==='places')armPlaces();if(PAGE==='quiz')armQuiz();
  if(PAGE==='map'){const h=location.hash.slice(1);if(C[h])selectSite(h);const r=new URLSearchParams(location.search).get('route');if(ITS[r]){$('#mit').value=r;$('#mit').dispatchEvent(new Event('change'))}}
  $$('[data-route]').forEach(a=>a.href=href('/map/')+(L==='ky'?'?':'&')+'route='+a.dataset.route);
  syncSnd();reveal();

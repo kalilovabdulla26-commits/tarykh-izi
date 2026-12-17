@@ -46,7 +46,7 @@ const FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link 
 const CHROME = `<div id="sp" class="panel" hidden role="dialog" aria-modal="true" aria-label="Search"><div class="pin"><div class="phd"><label class="vh" for="srI">Search</label><input id="srI" type="search" autocomplete="off"><button class="tb pclose" aria-label="Close"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><ol id="srL"></ol></div></div>
 <div id="mp" class="panel" hidden role="dialog" aria-modal="true" aria-label="Menu"><div class="pin"></div></div>
 <div id="dr" hidden role="dialog" aria-modal="true"><div class="dsh"><button class="tb dx" aria-label="Close"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div id="drc"></div></div></div>`;
-const SCRIPTS = extra => `<script src="/data.js?v=${V}" defer></script><script src="/js/data2.js?v=${V}" defer></script><script src="/js/data3.js?v=${V}" defer></script><script src="/js/persons.js?v=${V}" defer></script><script src="/js/site.js?v=${V}" defer></script>${extra || ''}`;
+const SCRIPTS = extra => `<script src="/data.js?v=${V}" defer></script><script src="/js/data2.js?v=${V}" defer></script><script src="/js/data3.js?v=${V}" defer></script><script src="/js/persons.js?v=${V}" defer></script><script src="/js/sanjyra.js?v=${V}" defer></script><script src="/js/site.js?v=${V}" defer></script>${extra || ''}`;
 
 const INTRO = `<div id="intro" class="intro" role="dialog" aria-modal="true" aria-label="Тарых изи"><div class="ibg" aria-hidden="true"></div><div class="iin"><p class="ilogo">Тарых изи</p><p class="iword" aria-hidden="true">${[...'КЫРГЫЗСТАН'].map((c, i) => `<span style="--i:${i}">${c}</span>`).join('')}</p><p class="itag">Миңдеген жылдардын тарыхы. Бир элдин мурасы.</p></div><div class="ibtns"><button class="ib1" data-isnd>Комуз менен кирүү</button><button class="ib2" data-iskip>Өткөрүү</button></div></div><script>try{if(sessionStorage.getItem('tarykh-intro'))document.getElementById('intro').remove();else document.documentElement.classList.add('intro-on')}catch(e){}</script>`;
 function head({ l, title, desc, canon, alts, og, noindex }) {
@@ -61,7 +61,7 @@ ${FONTS}<link rel="stylesheet" href="/css/ds.css?v=${V}">
 }
 
 /* ---------- section pages ---------- */
-const SECTIONS = { home: '/', history: '/history/', people: '/people/', quiz: '/quiz/', geography: '/geography/', regions: '/regions/', map: '/map/', culture: '/culture/', places: '/places/', routes: '/routes/', tours: '/tours/', voice: '/voice/', guess: '/guess/', passport: '/passport/', numbers: '/numbers/', thennow: '/thennow/' };
+const SECTIONS = { home: '/', history: '/history/', people: '/people/', quiz: '/quiz/', geography: '/geography/', regions: '/regions/', map: '/map/', culture: '/culture/', places: '/places/', routes: '/routes/', tours: '/tours/', voice: '/voice/', guess: '/guess/', passport: '/passport/', numbers: '/numbers/', thennow: '/thennow/', sanjyra: '/sanjyra/', modern: '/modern/' };
 const DESC = {
   home: 'Кыргызстандын тарыхы, географиясы, маданияты жана тарыхый жерлери: интерактивдүү карта, маршруттар жана тест. Кыргызча, орусча, англисче.',
   history: 'Кыргыз элинин тарыхы: коло доорунан эгемендүүлүккө чейин 15 доор.',
@@ -78,6 +78,8 @@ const DESC = {
   guess: 'Жерди тап: сүрөт жана кеңештер боюнча Кыргызстандын тарыхый жерлерин табуу оюну.',
   passport: 'Изилдөөчүнүн паспорту: окулган ар бир жер үчүн мөөр жана жетишкендиктер.',
   numbers: 'Тарых сандарда: эстеликтер, доорлор, облустар, дарыялар жана ГЭСтер боюнча интерактивдүү статистика.',
+  sanjyra: 'Санжыра: кыргыз урууларынын дарагы — оң канат, сол канат, ичкилик; урууңду тап жана жети атаңды жаз.',
+  modern: 'Үркүндөн бүгүнкүгө: 1916–2021-жылдардагы Кыргызстандын негизги тарыхый окуялары.',
   thennow: 'Анда жана азыр: тарыхый жерлердин архивдик жана азыркы сүрөттөрүн салыштыруу.',
 };
 function sectionPage(k) {
