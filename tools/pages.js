@@ -16,6 +16,7 @@ const V = Date.now().toString(36);
 
 const { D, OB, IMG, WA } = new Function(fs.readFileSync(path.join(dir, 'data.js'), 'utf8') + ';return {D,OB,IMG,WA};')();
 const { D2 } = new Function(fs.readFileSync(path.join(dir, 'js/data2.js'), 'utf8') + ';return {D2};')();
+const { D3 } = new Function(fs.readFileSync(path.join(dir, 'js/data3.js'), 'utf8') + ';return {D3};')();
 
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const short = n => n.replace(/ \(.*\)$/, '');
@@ -44,7 +45,7 @@ const FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link 
 const CHROME = `<div id="sp" class="panel" hidden role="dialog" aria-modal="true" aria-label="Search"><div class="pin"><div class="phd"><label class="vh" for="srI">Search</label><input id="srI" type="search" autocomplete="off"><button class="tb pclose" aria-label="Close"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><ol id="srL"></ol></div></div>
 <div id="mp" class="panel" hidden role="dialog" aria-modal="true" aria-label="Menu"><div class="pin"></div></div>
 <div id="dr" hidden role="dialog" aria-modal="true"><div class="dsh"><button class="tb dx" aria-label="Close"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div id="drc"></div></div></div>`;
-const SCRIPTS = extra => `<script src="/data.js?v=${V}" defer></script><script src="/js/data2.js?v=${V}" defer></script><script src="/js/site.js?v=${V}" defer></script>${extra || ''}`;
+const SCRIPTS = extra => `<script src="/data.js?v=${V}" defer></script><script src="/js/data2.js?v=${V}" defer></script><script src="/js/data3.js?v=${V}" defer></script><script src="/js/site.js?v=${V}" defer></script>${extra || ''}`;
 
 const INTRO = `<div id="intro" class="intro" role="dialog" aria-modal="true" aria-label="Тарых изи"><div class="ibg" aria-hidden="true"></div><div class="iin"><p class="ilogo">Тарых изи</p><p class="iword" aria-hidden="true">${[...'КЫРГЫЗСТАН'].map((c, i) => `<span style="--i:${i}">${c}</span>`).join('')}</p><p class="itag">Миңдеген жылдардын тарыхы. Бир элдин мурасы.</p></div><div class="ibtns"><button class="ib1" data-isnd>Комуз менен кирүү</button><button class="ib2" data-iskip>Өткөрүү</button></div></div><script>try{if(sessionStorage.getItem('tarykh-intro'))document.getElementById('intro').remove();else document.documentElement.classList.add('intro-on')}catch(e){}</script>`;
 function head({ l, title, desc, canon, alts, og, noindex }) {
@@ -59,7 +60,7 @@ ${FONTS}<link rel="stylesheet" href="/css/ds.css?v=${V}">
 }
 
 /* ---------- section pages ---------- */
-const SECTIONS = { home: '/', history: '/history/', people: '/people/', quiz: '/quiz/', geography: '/geography/', regions: '/regions/', map: '/map/', culture: '/culture/', places: '/places/', routes: '/routes/' };
+const SECTIONS = { home: '/', history: '/history/', people: '/people/', quiz: '/quiz/', geography: '/geography/', regions: '/regions/', map: '/map/', culture: '/culture/', places: '/places/', routes: '/routes/', tours: '/tours/', voice: '/voice/', guess: '/guess/', passport: '/passport/', numbers: '/numbers/', thennow: '/thennow/' };
 const DESC = {
   home: 'Кыргызстандын тарыхы, географиясы, маданияты жана тарыхый жерлери: интерактивдүү карта, маршруттар жана тест. Кыргызча, орусча, англисче.',
   history: 'Кыргыз элинин тарыхы: коло доорунан эгемендүүлүккө чейин 15 доор.',
@@ -71,10 +72,16 @@ const DESC = {
   culture: 'Кыргыз маданияты: «Манас» эпосу, боз үй, акындык өнөр, кийиз, ак калпак, көк бөрү жана комуз.',
   places: 'Кыргызстандын 19 тарыхый жери жана ЮНЕСКОнун Бүткүл дүйнөлүк мурасы.',
   routes: 'Кыргызстандын тарыхый жерлери боюнча 5 даяр маршрут жана саякатчыга кеңештер.',
+  tours: '3D-экскурсия: Бурана мунарасы, Таш-Рабат жана Манас күмбөзү ар тараптан.',
+  voice: 'Тарыхтын үнү: Кыргызстандын эстеликтеринин тарыхын кыргызча, орусча жана англисче угуңуз.',
+  guess: 'Жерди тап: сүрөт жана кеңештер боюнча Кыргызстандын тарыхый жерлерин табуу оюну.',
+  passport: 'Изилдөөчүнүн паспорту: окулган ар бир жер үчүн мөөр жана жетишкендиктер.',
+  numbers: 'Тарых сандарда: эстеликтер, доорлор, облустар, дарыялар жана ГЭСтер боюнча интерактивдүү статистика.',
+  thennow: 'Анда жана азыр: тарыхый жерлердин архивдик жана азыркы сүрөттөрүн салыштыруу.',
 };
 function sectionPage(k) {
   const u = D2.ui.ky, p = SECTIONS[k];
-  const title = k === 'home' ? 'Тарых изи — Кыргызстан' : `${u.pages[k]} — Тарых изи`;
+  const title = k === 'home' ? 'Тарых изи — Кыргызстан' : `${u.pages[k] || D3.ui.ky.pages[k]} — Тарых изи`;
   const alts = [['ky', p], ['ru', p + '?lang=ru'], ['en', p + '?lang=en'], ['x-default', p]];
   const nos = k === 'places' || k === 'map' || k === 'home' ? `<noscript><div class="w sec"><h1>${esc(u.pages.places)}</h1><ul>${Object.keys(D.common).map(id => `<li><a href="/jer/${id}/">${esc(short(D.tx.ky.sites[id].n))}</a> — ${esc(D.tx.ky.sites[id].t)}</li>`).join('')}</ul></div></noscript>`
     : k === 'regions' || k === 'geography' ? `<noscript><div class="w sec"><ul>${Object.keys(OB.C).map(r => `<li><a href="/oblus/${r}/">${esc(OB.tx.ky[r].n)}</a></li>`).join('')}</ul></div></noscript>` : '';

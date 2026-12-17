@@ -24,7 +24,8 @@ const RK=['chuy','issyk','naryn','talas','jalal','osh','batken','bishkek'];
 let L='ky';try{const s=localStorage.getItem('tarykh-lang');if(D.tx[s])L=s}catch(e){}
 try{const q=new URLSearchParams(location.search).get('lang');if(D.tx[q])L=q}catch(e){}
 const STATIC=!!document.body.dataset.static;if(STATIC&&D.tx[root.lang])L=root.lang;
-const T=()=>D.tx[L],U=()=>D.tx[L].ui,X=()=>D2.ui[L],OU=()=>OB.UI[L],OT=k=>OB.tx[L][k],WU=()=>WA.UI[L],LX=()=>({ky:0,ru:1,en:2})[L];
+const XC={};const X=()=>XC[L]||(XC[L]=(()=>{const a=D2.ui[L],b=typeof D3!=='undefined'?D3.ui[L]:{pages:{},sub:{}};return {...a,...b,pages:{...a.pages,...b.pages},sub:{...a.sub,...b.sub}}})());
+const T=()=>D.tx[L],U=()=>D.tx[L].ui,OU=()=>OB.UI[L],OT=k=>OB.tx[L][k],WU=()=>WA.UI[L],LX=()=>({ky:0,ru:1,en:2})[L];
 const S=id=>({...C[id],...D.tx[L].sites[id]});
 const short=n=>String(n).replace(/ \(.*\)$/,'');
 const md=v=>String(v).replace(/ · /g,', ');
@@ -49,7 +50,7 @@ const aiTag=key=>IMG[key]&&IMG[key].ai?`<span class="ai">${esc(X().aiNote)}</spa
 const fig=(key,alt,cls='',sz)=>IMG[key]?`<figure class="ph ${cls}">${pic(key,alt,sz)}${aiTag(key)}</figure>`:'';
 
 /* ---------- header, menu, footer ---------- */
-const GROUP={home:'home',history:'history',people:'history',quiz:'history',geography:'geo',regions:'geo',map:'geo',culture:'culture',places:'travel',routes:'travel',place:'travel',region:'geo'};
+const GROUP={home:'home',history:'history',people:'history',quiz:'history',geography:'geo',regions:'geo',map:'geo',culture:'culture',places:'travel',routes:'travel',place:'travel',region:'geo',tours:'travel',thennow:'travel',passport:'travel',voice:'culture',guess:'history',numbers:'history'};
 const grp=()=>PAGE==='people'&&document.referrer.includes('/culture/')?'culture':GROUP[PAGE];
 function header(){const x=X(),g=grp();
  $('#hdr').innerHTML=`<div class="hin"><a class="logo" href="${href('/')}">Тарых изи</a>
@@ -63,11 +64,11 @@ function header(){const x=X(),g=grp();
 function footer(){const x=X(),u=U();
  $('#ftr').innerHTML=`<div class="w fgrid"><div class="fab"><a class="logo" href="${href('/')}">Тарых изи</a><p>${esc(x.footAbout)}</p><p class="fs">${esc(x.photoNote)}</p><p class="fs">${esc(u.tune)}</p></div>
  <nav class="fcol" aria-label="${esc(x.footNav)}"><p>${esc(x.footNav)}</p>${x.nav.map(([p,t])=>`<a href="${href(p)}">${esc(t)}</a>`).join('')}</nav>
- <nav class="fcol" aria-label="${esc(x.footMore)}"><p>${esc(x.footMore)}</p>${['people','regions','map','routes','quiz'].map(k=>`<a href="${href('/'+k+'/')}">${esc(x.pages[k])}</a>`).join('')}</nav>
+ <nav class="fcol" aria-label="${esc(x.footMore)}"><p>${esc(x.footMore)}</p>${['tours','voice','guess','passport','numbers','routes'].map(k=>`<a href="${href('/'+k+'/')}">${esc(x.pages[k])}</a>`).join('')}</nav>
  <div class="fcol"><p>${esc(x.lang)}</p><div class="lng">${['ky','ru','en'].map(l=>`<button data-l="${l}" aria-pressed="${l===L}">${{ky:'Кыргызча',ru:'Русский',en:'English'}[l]}</button>`).join('')}</div></div></div>
  <div class="w fbot"><span>© ${new Date().getFullYear()} Тарых изи</span><a href="#top">${esc(x.toTop)}</a></div>`}
 function menuPanel(){const x=X(),fav=store.get('fav',[]).filter(id=>C[id]);
- const pages=[['/','home'],['/history/','history'],['/people/','people'],['/geography/','geography'],['/regions/','regions'],['/map/','map'],['/culture/','culture'],['/places/','places'],['/routes/','routes'],['/quiz/','quiz']];
+ const pages=[['/','home'],['/history/','history'],['/numbers/','numbers'],['/people/','people'],['/geography/','geography'],['/regions/','regions'],['/map/','map'],['/culture/','culture'],['/voice/','voice'],['/places/','places'],['/tours/','tours'],['/thennow/','thennow'],['/routes/','routes'],['/quiz/','quiz'],['/guess/','guess'],['/passport/','passport']];
  $('#mp .pin').innerHTML=`<div class="phd"><p class="pt">${esc(x.allPages)}</p><button class="tb pclose" aria-label="${esc(x.close)}">${ico('x')}</button></div>
  <nav class="mlist">${pages.map(([p,k])=>`<a href="${href(p)}"${p===location.pathname?' aria-current="page"':''}>${esc(k==='home'?x.nav[0][1]:x.pages[k])}</a>`).join('')}</nav>
  <div class="mfav"><p class="pt">${esc(x.fav)}${fav.length?` <span>${fav.length}</span>`:''}</p>${fav.length?`<ul>${fav.map(id=>`<li><a href="${placeUrl(id)}">${pic(id,'','80px')}<span>${esc(short(S(id).n))}<small>${esc(regName(C[id].r))}</small></span></a><button class="tb" data-unfav="${id}" aria-label="${esc(x.close)}">${ico('x')}</button></li>`).join('')}</ul><a class="btn sm" target="_blank" rel="noopener" href="${gmaps(fav.map(id=>D2.ll[id]))}">${esc(x.tripMake)}${ico('out')}</a>`:`<p class="mut">${esc(x.favEmpty)}</p>`}</div>
@@ -306,6 +307,105 @@ function armQuiz(){QZ=newRound();renderQuiz();
  $('#copen').addEventListener('click',()=>{if(opened)return;opened=true;fill();if(C3)C3.open();$('#cfact').classList.add('in');$('#copen').hidden=true;$('#cnext').hidden=false});
  $('#cnext').addEventListener('click',()=>{fi+=1+Math.floor(Math.random()*4);const c=$('#cfact');c.classList.remove('in');setTimeout(()=>{fill();c.classList.add('in')},RM?0:200)})}
 
+/* ================= new sections ================= */
+const toast=m=>{let t=$('.toast');if(!t){t=document.createElement('div');t.className='toast';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2600)};
+const YR=y=>y<0?`${num(-y)} ${X().bce}`:String(y);
+
+/* ---------- 3D tours ---------- */
+let TOUR=null;
+P.tours=()=>{const x=X();return `${pageHead(x.pages.tours,x.toursP)}<section class="w tours">
+ <div class="tabs" role="tablist" id="ttabs">${D3.models.map((m,i)=>`<button role="tab" data-model="${m.id}" aria-selected="${i===0}">${esc(short(S(m.site).n))}</button>`).join('')}</div>
+ <div class="twrap"><div class="tview" id="tview"><div class="tctl"><button class="tb" data-tz="1" aria-label="${esc(x.zoomIn)}"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button class="tb" data-tz="-1" aria-label="${esc(x.zoomOut)}"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button class="tb" data-treset aria-label="${esc(x.reset)}"><svg class="i" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/></svg></button></div><p class="tbadge">${esc(x.model)}</p></div>
+ <div class="tinfo" id="tinfo"></div></div><section class="sec"><div class="grid3">${D3.models.map(m=>card(m.site)).join('')}</div></section></section>`};
+function tInfo(id){const m=D3.models.find(z=>z.id===id),p=S(m.site),x=X();return `<p class="meta">${esc(regName(p.r))} · ${esc(p.d)}</p><h2>${esc(short(p.n))}</h2><p>${esc(p.t)}</p>${rows([[x.size,esc(m.h[LX()])]])}
+ <div class="chips tviews">${x.views.map((v,i)=>`<button data-tv="${i}">${esc(v)}</button>`).join('')}<button data-tauto aria-pressed="true">${esc(x.auto)}</button></div><div class="acts"><a class="btn" href="${placeUrl(m.site)}">${esc(x.openPlace)}${ico('arrow')}</a></div>`}
+function armTours(){const v=$('#tview');let cur=(location.hash.slice(1)&&D3.models.find(m=>m.id===location.hash.slice(1)))?location.hash.slice(1):D3.models[0].id;
+ const show=id=>{cur=id;$$('#ttabs [data-model]').forEach(b=>b.setAttribute('aria-selected',b.dataset.model===id));$('#tinfo').innerHTML=tInfo(id);if(TOUR)TOUR.load(id);try{history.replaceState(null,'','#'+id)}catch(e){}};
+ import('/js/models3d.js').then(m=>{TOUR=m.viewer(v);show(cur)}).catch(()=>{v.classList.add('nogl')});show(cur);
+ $('#ttabs').addEventListener('click',e=>{const b=e.target.closest('[data-model]');if(b)show(b.dataset.model)});
+ v.addEventListener('click',e=>{const z=e.target.closest('[data-tz]');if(z&&TOUR)TOUR.zoom(+z.dataset.tz);if(e.target.closest('[data-treset]')&&TOUR)TOUR.reset()});
+ $('#tinfo').addEventListener('click',e=>{const b=e.target.closest('[data-tv]');if(b&&TOUR)TOUR.view(+b.dataset.tv);const a=e.target.closest('[data-tauto]');if(a&&TOUR){const on=a.getAttribute('aria-pressed')!=='true';a.setAttribute('aria-pressed',on);TOUR.auto(on)}})}
+
+/* ---------- voice of history ---------- */
+const VS={q:[],i:-1,rate:1,cur:null};
+const sayText=id=>{const p=S(id);return [short(p.n)+'.',p.d+'.',p.loc+'.',p.h,...(p.f||[])].join(' ')};
+const pickVoice=()=>{if(!('speechSynthesis' in window))return [null,null];const vs=speechSynthesis.getVoices(),pref=L==='ky'?['ky','ru']:[L];for(const c of pref){const v=vs.find(z=>z.lang&&z.lang.toLowerCase().startsWith(c));if(v)return [v,c]}return [null,null]};
+P.voice=()=>{const x=X();return `${pageHead(x.pages.voice,x.voiceP)}<section class="w voice"><div class="vbar"><button class="btn" id="vall">${ico('snd')}<span>${esc(x.playAll)}</span></button>
+ <div class="seg" role="group" aria-label="${esc(x.speed)}">${[.8,1,1.2].map(r=>`<button data-rate="${r}" aria-pressed="${r===1}">${r}×</button>`).join('')}</div><p id="vnote" class="mut fs"></p></div>
+ <ol class="vlist">${ORDER.map(id=>{const p=S(id),w=sayText(id).split(/\s+/).length;return `<li id="v-${id}">${pic(id,'','120px')}<div><p class="meta">${esc(regName(p.r))} · ${esc(p.d)}</p><h3>${esc(short(p.n))}</h3><p class="mut">~${Math.max(1,Math.round(w/140))} ${esc(x.min)}</p></div><button class="tb vplay" data-say="${id}" aria-label="${esc(U().listen||x.playAll)}: ${esc(short(p.n))}"><svg class="i" viewBox="0 0 24 24">${IC.play}</svg></button></li>`}).join('')}</ol></section>`};
+function vStop(){if('speechSynthesis' in window)speechSynthesis.cancel();VS.q=[];VS.i=-1;vMark(null)}
+function vMark(id){VS.cur=id;$$('.vlist li').forEach(li=>{const on=li.id==='v-'+id;li.classList.toggle('on',on);const b=$('.vplay',li);if(b)b.innerHTML=`<svg class="i" viewBox="0 0 24 24">${on?IC.pause:IC.play}</svg>`});const a=$('#vall span');if(a)a.textContent=id?X().stopAll:X().playAll}
+function vPlay(list){const x=X();if(!('speechSynthesis' in window)){toast(x.noTTS);return}const [v,c]=pickVoice();if(!v){toast(x.noTTS);return}if(L==='ky'&&c!=='ky')$('#vnote').textContent=x.kyNote;
+ speechSynthesis.cancel();VS.q=list;VS.i=0;const next=()=>{if(VS.i<0||VS.i>=VS.q.length){vMark(null);return}const id=VS.q[VS.i];vMark(id);const el=$('#v-'+id);if(el)el.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'});
+  const u=new SpeechSynthesisUtterance(sayText(id));u.voice=v;u.lang=v.lang;u.rate=VS.rate;u.onend=()=>{if(VS.q[VS.i]===id){VS.i++;next()}};u.onerror=()=>{};speechSynthesis.speak(u)};next()}
+function armVoice(){if('speechSynthesis' in window){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}
+ $('#main').addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b){const id=b.dataset.say;if(VS.cur===id)vStop();else vPlay([id]);return}
+  if(e.target.closest('#vall')){if(VS.cur)vStop();else vPlay([...ORDER]);return}
+  const r=e.target.closest('[data-rate]');if(r){VS.rate=+r.dataset.rate;$$('[data-rate]').forEach(z=>z.setAttribute('aria-pressed',z===r))}});
+ addEventListener('pagehide',vStop)}
+
+/* ---------- guess the place ---------- */
+const GS={set:[],i:0,h:0,score:0,picked:null,opts:[]};
+P.guess=()=>{const x=X();return `${pageHead(x.pages.guess,x.guessP)}<section class="w guess"><div class="qtop"><div id="gprog" class="qprog"></div><span id="gs" class="mut"></span></div><div id="gbox" aria-live="polite"></div></section>`};
+function gNew(){GS.set=shuf(ORDER.filter(id=>IMG[id])).slice(0,8);GS.i=0;GS.h=0;GS.score=0;GS.picked=null;gOpts()}
+function gOpts(){const id=GS.set[GS.i];if(!id)return;GS.opts=shuf([id,...shuf(ORDER.filter(z=>z!==id)).slice(0,3)])}
+function gRender(){const x=X(),n=GS.set.length,box=$('#gbox');
+ $('#gprog').innerHTML=GS.set.map((_,i)=>`<i class="${i<GS.i?'ok':''}${i===GS.i?' cur':''}"></i>`).join('');$('#gs').textContent=`${x.total}: ${GS.score}`;
+ if(GS.i>=n){const best=Math.max(store.get('gbest',0),GS.score);store.set('gbest',best);box.innerHTML=`<div class="gend"><p class="qn mut">${esc(x.guessEnd)}</p><p class="gscore">${GS.score} <span>/ ${n*100} ${esc(x.pts)}</span></p><p class="mut">${esc(x.best)}: ${best}</p><div class="acts"><button class="btn" id="gre">${esc(x.guessAgain)}</button></div></div>`;return}
+ const id=GS.set[GS.i],p=S(id),done=GS.picked!==null,hv=[esc(p.era==='anc'?U().eraAnc:p.era==='mid'?U().eraMid:U().eraNew)+' · '+esc(p.d),esc(regName(p.r)),esc((p.f||[])[0]||p.t)];
+ box.innerHTML=`<div class="gwrap"><figure class="gph" style="--blur:${done?0:Math.max(0,14-GS.h*5)}px">${pic(id,'','(max-width: 760px) 100vw, 60vw')}</figure><div class="gside"><p class="qn mut">${esc(x.round)} ${GS.i+1} / ${n} · ${100-GS.h*25} ${esc(x.pts)}</p>
+ <ul class="ghints">${x.hints.map((h,i)=>`<li class="${i<GS.h||done?'on':''}"><span class="mut">${esc(h)}</span>${i<GS.h||done?`<b>${hv[i]}</b>`:''}</li>`).join('')}</ul>
+ ${!done&&GS.h<3?`<button class="lnk" id="ghint">${esc(x.hint)} (−25)</button>`:''}
+ <div class="opts">${GS.opts.map((o,k)=>{let c='';if(done){if(o===id)c=' ok';else if(o===GS.picked)c=' no'}return `<button class="opt${c}" data-g="${o}"${done?' disabled':''}><b>${'ABCD'[k]}</b><span>${esc(short(S(o).n))}</span></button>`}).join('')}</div>
+ ${done?`<div class="fb ${GS.picked===id?'ok':'no'}"><strong>${esc(GS.picked===id?x.guessRight:x.guessWrong)}</strong> ${GS.picked===id?'':esc(short(p.n))+'. '}${esc(p.t)}</div><div class="acts"><button class="btn" id="gnext">${esc(x.guessNext)}${ico('arrow')}</button><a class="lnk" href="${placeUrl(id)}">${esc(x.openPlace)}${ico('arrow')}</a></div>`:''}</div></div>`}
+function armGuess(){gNew();gRender();$('#gbox').addEventListener('click',e=>{const id=GS.set[GS.i];
+ if(e.target.closest('#ghint')){GS.h=Math.min(3,GS.h+1);gRender();return}
+ const o=e.target.closest('[data-g]');if(o&&GS.picked===null){GS.picked=o.dataset.g;if(GS.picked===id)GS.score+=100-GS.h*25;gRender();return}
+ if(e.target.closest('#gnext')){GS.i++;GS.h=0;GS.picked=null;gOpts();gRender();$('.guess').scrollIntoView({block:'start',behavior:RM?'auto':'smooth'});return}
+ if(e.target.closest('#gre')){gNew();gRender()}})}
+
+/* ---------- explorer passport ---------- */
+const stamps=()=>store.get('stamps',{});
+function addStamp(id){const s=stamps();if(s[id])return false;s[id]=new Date().toISOString().slice(0,10);store.set('stamps',s);return true}
+const stampSvg=(id,on,date)=>{const p=S(id),nm=short(p.n).toUpperCase(),n=NUM[id];return `<svg viewBox="0 0 160 160" class="stamp${on?' on':''}" style="--rot:${((n*37)%21)-10}deg" aria-hidden="true"><defs><path id="sp-${id}" d="M80,80 m-58,0 a58,58 0 1,1 116,0 a58,58 0 1,1 -116,0"/></defs><circle cx="80" cy="80" r="74" class="s1"/><circle cx="80" cy="80" r="46" class="s2"/><text class="st"><textPath href="#sp-${id}" startOffset="50%" text-anchor="middle">${esc(nm.length>26?nm.slice(0,25)+'…':nm)}</textPath></text><text x="80" y="82" class="sn" text-anchor="middle">${n}</text><text x="80" y="104" class="sd" text-anchor="middle">${on?esc(date):'—'}</text></svg>`};
+P.passport=()=>{const x=X();return `${pageHead(x.pages.passport,x.passP)}<section class="w pass" id="pass"></section>`};
+function renderPass(){const x=X(),s=stamps(),got=ORDER.filter(id=>s[id]),n=got.length,lv=n>=19?4:n>=12?3:n>=6?2:n>=1?1:0;
+ const all=f=>ORDER.filter(f).every(id=>s[id]);
+ const ach=[n>=1,n>=5,all(id=>C[id].u),all(id=>C[id].r==='chuy'),all(id=>C[id].r==='issyk'),all(id=>['osh','jalal','batken'].includes(C[id].r)),n>=19];
+ $('#pass').innerHTML=`<div class="phero"><div><p class="meta">${esc(x.level[lv])}</p><p class="pcount">${n}<span> / ${ORDER.length} ${esc(x.stamps)}</span></p><div class="pbarr"><i style="width:${(n/ORDER.length*100).toFixed(1)}%"></i></div></div>
+ <div class="pach"><h2>${esc(x.achH)}</h2><ul>${x.ach.map(([a,b],i)=>`<li class="${ach[i]?'on':''}"><b>${esc(a)}</b><span class="mut">${esc(b)}</span></li>`).join('')}</ul></div></div>
+ <div class="sgrid">${ORDER.map(id=>`<a class="sitem${s[id]?' on':''}" href="${placeUrl(id)}" title="${esc(s[id]?x.got:x.notYet)}">${stampSvg(id,!!s[id],s[id])}<span>${esc(short(S(id).n))}</span></a>`).join('')}</div>
+ ${n?`<p class="fs"><button class="lnk" id="pclear">${esc(x.clearPass)}</button></p>`:''}`;
+ const c=$('#pclear');if(c)c.onclick=()=>{if(confirm(x.clearAsk)){store.set('stamps',{});renderPass()}}}
+function armStampOnPlace(){const f=$('[data-fav]');if(!f)return;const id=f.dataset.fav;if(!C[id]||stamps()[id])return;
+ let t=0;const give=()=>{if(addStamp(id)){toast(`${X().stampToast}: ${short(S(id).n)}`)}};
+ const rd=$$('[data-read]'),last=rd[rd.length-1];const chk=()=>{if(t||!last)return;if(last.getBoundingClientRect().bottom<innerHeight){t=1;give();removeEventListener('scroll',chk)}};addEventListener('scroll',chk,{passive:true});chk();
+ setTimeout(()=>{if(!t)give()},45000)}
+
+/* ---------- history in numbers ---------- */
+P.numbers=()=>{const x=X(),u=U(),o=OU(),li=LX(),yr=new Date().getFullYear();
+ const oldest=Math.min(...ORDER.map(id=>C[id].s));const cnt=f=>ORDER.filter(f).length;
+ const bars=(rowsA,unit,cls='')=>{const m=Math.max(...rowsA.map(r=>r[1]))||1;return `<div class="hbars ${cls}">${rowsA.map(([l,v,lab,link])=>`<div class="hb"><span class="hl">${link?`<a href="${link}">${esc(l)}</a>`:esc(l)}</span><span class="hv"><i style="--w:${(v/m*100).toFixed(1)}%"></i></span><b>${esc(lab||num(v))}${unit?' '+esc(unit):''}</b></div>`).join('')}</div>`};
+ const eras=[['anc',u.eraAnc],['mid',u.eraMid],['new',u.eraNew]].map(([k,l])=>[l,cnt(id=>C[id].era===k)]);
+ const regs=RK.map(k=>[regName(k),cnt(id=>C[id].r===k),null,regUrl(k)]).filter(r=>r[1]).sort((a,b)=>b[1]-a[1]);
+ const rv=[...WA.R].filter(r=>r.len).sort((a,b)=>b.len-a.len).slice(0,8).map(r=>[r.n[li],r.len,num(r.len)]);
+ const hp=[...WA.E].sort((a,b)=>b.mw-a.mw).slice(0,8).map(e=>[e.n[li],e.mw,num(e.mw,e.mw%1?1:0)]);
+ const ra=['chuy','issyk','naryn','talas','jalal','osh','batken'].map(k=>[OT(k).n,OB.C[k].area,num(OB.C[k].area),regUrl(k)]).sort((a,b)=>b[1]-a[1]);
+ const rp=['chuy','issyk','naryn','talas','jalal','osh','batken','bishkek'].filter(k=>OB.C[k].pop).map(k=>[OT(k).n,OB.C[k].pop,num(OB.C[k].pop,1),regUrl(k)]).sort((a,b)=>b[1]-a[1]);
+ const sorted=[...ORDER].sort((a,b)=>C[a].s-C[b].s),T0=-2600,T1=yr,pos=y=>((y-T0)/(T1-T0)*100).toFixed(2);
+ const ticks=[-2500,-2000,-1500,-1000,-500,0,500,1000,1500,2000];
+ return `${pageHead(x.pages.numbers,x.numP)}<section class="w"><div class="stats kpi">${[[ORDER.length,x.nSites],[cnt(id=>C[id].u),x.nUnesco],[T().eras.length,x.nEras],['≈'+num(Math.round((yr-oldest)/100)*100),x.nOld]].map(([a,b])=>`<div><b data-cnt>${a}</b><span>${esc(b)}</span></div>`).join('')}</div></section>
+ <section class="sec w rv"><div class="ncols"><div><h2 class="nh">${esc(x.byEra)}</h2>${bars(eras,'')}</div><div><h2 class="nh">${esc(x.byReg)}</h2>${bars(regs,'')}</div></div></section>
+ <section class="sec alt"><div class="w rv"><h2 class="nh">${esc(x.timeline)}</h2><p class="mut fs">${esc(x.tlNote)}</p><div class="tl"><div class="tlax">${ticks.map(t=>`<span style="left:${pos(t)}%">${t<0?num(-t)+' '+esc(x.bce):t}</span>`).join('')}</div>
+ ${sorted.map(id=>{const c=C[id];return `<a class="tlr" href="${placeUrl(id)}"><span class="tln">${esc(short(S(id).n))}</span><span class="tlt"><i class="${c.era}" style="left:${pos(c.s)}%;width:max(4px,${(pos(c.e)-pos(c.s)).toFixed(2)}%)" title="${YR(c.s)} – ${YR(c.e)}"></i></span><span class="tly mut">${YR(c.s)} – ${YR(c.e)}</span></a>`}).join('')}</div></div></section>
+ <section class="sec w rv"><div class="ncols"><div><h2 class="nh">${esc(x.rivers)}</h2>${bars(rv,o.km)}</div><div><h2 class="nh">${esc(x.hpp)}</h2>${bars(hp,o.mw,'g')}</div></div></section>
+ <section class="sec alt"><div class="w rv"><div class="ncols"><div><h2 class="nh">${esc(x.regArea)}</h2>${bars(ra,o.km+'²')}</div><div><h2 class="nh">${esc(x.regPop)}</h2>${bars(rp,L==='en'?'k':L==='ru'?'тыс.':'миң','g')}</div></div><p class="fs mut">${esc(x.srcN)} ${esc(o.popNote)}</p></div></section>`};
+function armNumbers(){const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2}):null;$$('.hbars,.tl').forEach(b=>io?io.observe(b):b.classList.add('in'))}
+
+/* ---------- then and now ---------- */
+P.thennow=()=>{const x=X(),pr=D3.pairs||[];return `${pageHead(x.pages.thennow,x.tnP)}<section class="w tn">${pr.length?pr.map((p,i)=>`<article class="tni rv"><h2>${esc(short(S(p.site).n))}</h2><div class="cmpimg" style="--p:50%"><img src="/${esc(p.now.src)}" alt="${esc(x.tnNew)}" loading="lazy"><div class="cold"><img src="/${esc(p.old.src)}" alt="${esc(x.tnOld)}" loading="lazy"></div><span class="tg1">${esc(x.tnOld)}${p.old.y?' · '+esc(p.old.y):''}</span><span class="tg2">${esc(x.tnNew)}${p.now.y?' · '+esc(p.now.y):''}</span><input type="range" min="0" max="100" value="50" aria-label="${esc(x.tnOld)} / ${esc(x.tnNew)}"></div><p class="fs mut">${esc(p.cap?p.cap[LX()]:'')}</p></article>`).join(''):`<div class="empty"><p>${esc(x.tnEmpty)}</p><div class="acts"><a class="btn" href="${href('/places/')}">${esc(x.pages.places)}${ico('arrow')}</a></div></div>`}</section>`};
+function armThen(){$$('.cmpimg input').forEach(r=>r.addEventListener('input',()=>r.parentNode.style.setProperty('--p',r.value+'%')))}
+
 /* ---------- intro (заставка) on the home page, once per session ---------- */
 function intro(){const el=$('#intro');if(!el)return;const x=X(),u=U();
  $('.iword',el).innerHTML=[...x.heroK.toUpperCase()].map((c,i)=>`<span style="--i:${i}">${esc(c)}</span>`).join('');
@@ -321,11 +421,11 @@ function intro(){const el=$('#intro');if(!el)return;const x=X(),u=U();
 /* ---------- render ---------- */
 function render(){const x=X();root.lang=U().lang;
  const sk=$('.skip');if(sk)sk.textContent=x.skip;header();footer();
- if(STATIC){reveal();return}
+ if(STATIC){reveal();if(PAGE==='place')armStampOnPlace();return}
  document.title=PAGE==='home'?`Тарых изи — ${x.heroK}`:`${x.pages[PAGE]} — Тарых изи`;
  $('#main').innerHTML=P[PAGE]();
  if($('#map'))armMap();
- if(PAGE==='geography')armWater();if(PAGE==='regions')armRegions();if(PAGE==='places')armPlaces();if(PAGE==='quiz')armQuiz();
+ if(PAGE==='geography')armWater();if(PAGE==='tours')armTours();if(PAGE==='voice')armVoice();if(PAGE==='guess')armGuess();if(PAGE==='passport')renderPass();if(PAGE==='numbers')armNumbers();if(PAGE==='thennow')armThen();if(PAGE==='regions')armRegions();if(PAGE==='places')armPlaces();if(PAGE==='quiz')armQuiz();
  if(PAGE==='map'){const h=location.hash.slice(1);if(C[h])selectSite(h);const r=new URLSearchParams(location.search).get('route');if(ITS[r]){$('#mit').value=r;$('#mit').dispatchEvent(new Event('change'))}}
  $$('[data-route]').forEach(a=>a.href=href('/map/')+(L==='ky'?'?':'&')+'route='+a.dataset.route);
  syncSnd();reveal();
